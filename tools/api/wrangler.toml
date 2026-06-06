@@ -1,0 +1,18 @@
+name = "email-capture"
+main = "email-capture.js"
+compatibility_date = "2024-01-01"
+
+# KV namespace for storing captures (create with: wrangler kv:namespace create EMAIL_CAPTURES)
+# [[kv_namespaces]]
+# binding = "EMAIL_CAPTURES"
+# id = "your-kv-namespace-id"
+
+# Secrets (set with: wrangler secret put RESEND_API_KEY)
+# RESEND_API_KEY = "re_xxxxx"
+# LOOPS_API_KEY = "xxxxx"
+# SLACK_WEBHOOK_URL = "https://hooks.slack.com/services/xxxxx"
+
+# Routes
+# routes = [
+#   { pattern = "api.ship-faster.ai/capture", custom_domain = true }
+# ]

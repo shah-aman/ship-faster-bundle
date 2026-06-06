@@ -1,0 +1,34 @@
+{
+  "scores": [
+    {
+      "name": "v3-with-claude-fixes",
+      "attention": 92,
+      "engagement": 88,
+      "memory": 90,
+      "composite": 90,
+      "confidence": 95,
+      "verdict": "ship",
+      "reason": "Exceptional execution of 'sounds scammy then proves it' framework. The headline immediately triggers skepticism ('47 were broken') then validates with brutal honesty and specific outcomes ($200/mo-$5K savings, 8-20 hours). Real-time social proof (1,249 users, $7,031 revenue) builds credibility. The transparency about failure rate is counterintuitively persuasive.",
+      "improvements": [
+        "Add a single power-user testimonial quote with specific $ or time saved right below the headline to bridge credibility gap faster (e.g., 'Saved me $340/mo on AI call routing - @username')",
+        "Make the CTA button visible in hero with result-oriented copy like 'Get the 3 working skills for $79' instead of requiring scroll to find purchase point",
+        "Add a visual element showing before/after of one of the 3 working skills in action (screenshot/demo) to make the value more concrete and scannable"
+      ]
+    },
+    {
+      "name": "v3-final",
+      "attention": 92,
+      "engagement": 88,
+      "memory": 90,
+      "composite": 90,
+      "confidence": 95,
+      "verdict": "ship",
+      "reason": "This hero nails the Marc Lou framework: bold claim ('47 were broken'), immediate proof with specifics, and converts skepticism into value proposition. The numbers ($79 vs $200-5K/mo savings) create strong anchoring. Real social proof (1,248 users, $7,031 revenue) validates claims without feeling manufactured.",
+      "improvements": [
+        "Add a single testimonial quote above the fold from someone who actually saved 15+ hours, with their full name and company logo to make the time-savings claim tangible and credible",
+        "Replace 'They're yours for $79' with '$79 once. Save $200-5K/month forever' to make the value exchange more explicit and create stronger price anchoring",
+        "Add a subtle visual element showing '3/50' or checkmarks highlighting the 3 keeper skills to make the filtering claim more scannable and reinforce your quality curation"
+      ]
+    }
+  ]
+}

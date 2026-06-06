@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Sales Call Analyzer — Paste a Transcript, Get a Scorecard in 30 Seconds</title>
+<meta name="description" content="Paste any sales call transcript. Get a 12-dimension rep scorecard, top 3 issues, and 1 quick win. Free, runs in your browser, no signup.">
+<meta property="og:title" content="Free AI Sales Call Analyzer">
+<meta property="og:description" content="Analyze sales calls in 30 seconds. 12-dimension scorecard, objection detection, coaching tips. Free.">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0a0a; --bg-elevated: #141414; --bg-card: #1a1a1a;
+  --border: #262626; --border-light: #333;
+  --text: #fafafa; --text-dim: #a3a3a3; --text-muted: #737373;
+  --accent: #ff6b35; --accent-glow: rgba(255, 107, 53, 0.15);
+  --green: #10b981; --yellow: #f59e0b; --red: #ef4444; --blue: #3b82f6;
+}
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+.container { max-width: 1300px; margin: 0 auto; padding: 32px 24px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; flex-wrap: wrap; gap: 16px; }
+.logo { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+.logo .dot { color: var(--accent); }
+.back-link { font-size: 14px; color: var(--text-dim); text-decoration: none; padding: 8px 16px; border-radius: 8px; background: var(--bg-elevated); border: 1px solid var(--border); }
+.back-link:hover { color: var(--text); border-color: var(--border-light); }
+h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+h1 .accent { color: var(--accent); }
+.subhead { font-size: 18px; color: var(--text-dim); max-width: 700px; margin-bottom: 32px; }
+
+.split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+@media (max-width: 1000px) { .split { grid-template-columns: 1fr; } }
+.panel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+.panel-title { font-size: 14px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+
+textarea { width: 100%; min-height: 360px; padding: 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; resize: vertical; }
+textarea:focus { outline: none; border-color: var(--accent); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; transition: all 0.15s ease; border: none; cursor: pointer; font-family: inherit; }
+.btn-primary { background: var(--accent); color: #fff; margin-top: 16px; width: 100%; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 30px var(--accent-glow); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.methodology-row { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+.method-btn { padding: 8px 16px; font-size: 13px; background: var(--bg); border: 1px solid var(--border); color: var(--text-dim); border-radius: 8px; cursor: pointer; }
+.method-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.score-display { text-align: center; padding: 24px 16px; }
+.score-ring { position: relative; width: 160px; height: 160px; margin: 0 auto 12px; }
+.score-ring svg { transform: rotate(-90deg); }
+.score-ring circle { fill: none; stroke-width: 10; }
+.score-ring .bg-ring { stroke: var(--border); }
+.score-ring .fg-ring { stroke-linecap: round; transition: stroke-dashoffset 1s ease, stroke 0.3s; }
+.score-value { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+.score-number { font-size: 44px; font-weight: 800; font-family: 'JetBrains Mono', monospace; line-height: 1; }
+.score-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+.verdict { font-size: 16px; font-weight: 600; margin-top: 8px; }
+.verdict-desc { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+.metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 20px; }
+.metric { padding: 12px; background: var(--bg); border-radius: 8px; text-align: center; }
+.metric-value { font-size: 24px; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+.metric-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+.metric.good .metric-value { color: var(--green); }
+.metric.warn .metric-value { color: var(--yellow); }
+.metric.bad .metric-value { color: var(--red); }
+
+.signals-list, objections-list { margin-top: 20px; }
+.signals-list h3, objections-list h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.signal, .objection { padding: 10px 12px; background: var(--bg); border-radius: 6px; margin-bottom: 6px; font-size: 13px; }
+.signal { border-left: 3px solid var(--green); }
+.objection { border-left: 3px solid var(--yellow); }
+.signal-type, .objection-type { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.signal-quote, .objection-quote { color: var(--text); font-style: italic; margin-top: 2px; }
+
+.quick-win { margin-top: 20px; padding: 16px; background: var(--bg); border-left: 3px solid var(--accent); border-radius: 6px; }
+.quick-win h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--accent); }
+.quick-win p { font-size: 13px; color: var(--text-dim); }
+
+.gate { padding: 20px; background: var(--bg); border: 1px dashed var(--border-light); border-radius: 8px; margin-top: 20px; text-align: center; }
+.gate h3 { font-size: 15px; margin-bottom: 6px; }
+.gate p { font-size: 13px; color: var(--text-dim); margin-bottom: 12px; }
+.gate-form { display: flex; gap: 6px; max-width: 380px; margin: 0 auto; }
+.gate-form input { flex: 1; padding: 9px 12px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 13px; }
+.gate-form input:focus { outline: none; border-color: var(--accent); }
+.gate-form button { padding: 9px 16px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
+
+.share-row { display: flex; gap: 8px; margin-top: 16px; }
+.share-btn { flex: 1; padding: 9px 12px; font-size: 12px; font-weight: 500; background: var(--bg); border: 1px solid var(--border); color: var(--text-dim); border-radius: 8px; cursor: pointer; }
+.share-btn:hover { background: var(--bg-card); color: var(--text); }
+
+footer { margin-top: 64px; padding: 32px 0; border-top: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--text-muted); }
+footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">ship_faster<span class="dot">.ai</span> / call-analyzer</div>
+    <a href="https://ship-faster.ai" class="back-link">← Back to bundle</a>
+  </header>
+
+  <h1>Score a <span class="accent">sales call</span> in 30 seconds</h1>
+  <p class="subhead">Paste a transcript. Get a 3-dimension scorecard, top 3 issues, and 1 quick win your rep can apply on the next call. Free, runs in your browser.</p>
+
+  <div class="split">
+    <div class="panel">
+      <div class="panel-title">// CALL TRANSCRIPT</div>
+      <textarea id="transcript" placeholder="Paste your sales call transcript here...
+
+Format: [00:00:15] Speaker Name: What they said
+
+[00:00:10] Sarah (Rep): Hey Mike, thanks for taking the time today...
+[00:00:25] Mike (Prospect): Thanks for having me.
+..."></textarea>
+
+      <div class="methodology-row" style="margin-top: 12px;">
+        <span style="font-size: 13px; color: var(--text-muted); align-self: center; margin-right: 4px;">Methodology:</span>
+        <button class="method-btn active" data-meth="MEDDIC">MEDDIC</button>
+        <button class="method-btn" data-meth="BANT">BANT</button>
+        <button class="method-btn" data-meth="SPICED">SPICED</button>
+      </div>
+
+      <button class="btn btn-primary" id="analyzeBtn">Analyze Call →</button>
+      <a href="#" id="loadExample" style="display: block; margin-top: 12px; text-align: center; font-size: 13px; color: var(--accent); text-decoration: none;">→ Load sample discovery call</a>
+    </div>
+
+    <div class="panel" id="results">
+      <div class="panel-title">// CALL SCORECARD</div>
+      <div id="emptyState" style="text-align: center; padding: 60px 16px; color: var(--text-muted);">
+        <div style="font-size: 48px; margin-bottom: 16px;">📞</div>
+        <div>Paste a call transcript and click <strong style="color: var(--text)">Analyze</strong>.</div>
+      </div>
+      <div id="output" style="display: none;"></div>
+    </div>
+  </div>
+
+  <footer>
+    Built by <a href="https://ship-faster.ai">ship_faster.ai</a> · Free tier: 3 dimensions ·
+    <a href="https://ship-faster.ai/bundle">Get full 12-dimension analysis + manager brief →</a>
+  </footer>
+</div>
+
+<script>
+// ============================================================
+// SALES CALL ANALYZER (browser port of the Python engine)
+// ============================================================
+
+const OBJECTION_PATTERNS = {
+  price: /\b(expensive|cost|price|cheap|afford|budget|pricing|too much)\b/i,
+  timing: /\b(not now|not the right time|later|next quarter|next year|busy|bad time)\b/i,
+  authority: /\b(not my decision|need to ask|talk to my (boss|team|cfo|cto))|check with\b/i,
+  need: /\b(don't need|not interested|happy with current|using (something|another))\b/i,
+  trust: /\b(references|case studies|testimonials|reviews|proof|guarantee)\b/i,
+  feature_gap: /\b(don't have|missing|doesn't|can't)\b/i,
+  competitor: /\b(competitor|alternative|other tool|switching from)\b/i,
+  integration: /\b(integrat|api|connect|sync|webhook|sso)\b/i,
+  security: /\b(security|compli|soc2|gdpr|hipaa|encrypt|audit)\b/i,
+  support: /\b(support|training|onboard|help)\b/i,
+  roi: /\b(roi|return|payback|worth it)\b/i,
+  risk: /\b(risk|risky|safe|pilot|trial)\b/i,
+  contract: /\b(contract|terms|cancel|cancellation)\b/i,
+};
+
+const BUYING_SIGNALS = {
+  timeline: /\b(asap|urgent|this quarter|end of (month|quarter|year)|deadline)\b/i,
+  implementation: /\b(implementation|onboard|go live|launch|roll out)\b/i,
+  stakeholders: /\b(cfo|cto|ceo|vp|head of|director|manager)\b/i,
+  evaluation: /\b(evaluat|poc|proof of concept|pilot|trial|compare)\b/i,
+  pricing_question: /\b(how much|what does it cost|pricing|plans|tiers)\b/i,
+  champion: /\b(i (love|am excited|i want|i need)|exactly what|this (solves|fixes))\b/i,
+  next_step: /\b(next (step|meeting|call)|let's (move|schedule|set up))\b/i,
+  budget: /\b(budget|approved|allocate|spend|invest)\b/i,
+};
+
+function parseTranscript(text) {
+  const lines = text.split('\n');
+  const turns = [];
+  const pattern = /^\[?(\d{1,2}:\d{2}(?::\d{2})?)?\]?\s*([A-Z][\w\s\.\-]+?):\s*(.+)/;
+  for (const line of lines) {
+    const m = line.trim().match(pattern);
+    if (m) {
+      turns.push({
+        timestamp: m[1] || '',
+        speaker: m[2].trim(),
+        content: m[3].trim(),
+        words: m[3].trim().split(/\s+/).length,
+      });
+    }
+  }
+  return turns;
+}
+
+function identifySpeakers(turns) {
+  // First speaker is usually the rep
+  const speakers = [...new Set(turns.map(t => t.speaker))];
+  return [speakers[0], speakers[1] || 'Unknown'];
+}
+
+function analyzeCall(text, methodology = 'MEDDIC') {
+  const turns = parseTranscript(text);
+  if (turns.length === 0) return { error: 'Could not parse transcript. Make sure each line is formatted as `[HH:MM:SS] Speaker Name: content` or `Speaker Name: content`.' };
+
+  const [rep, prospect] = identifySpeakers(turns);
+  const repWords = turns.filter(t => t.speaker === rep).reduce((s, t) => s + t.words, 0);
+  const prospectWords = turns.filter(t => t.speaker === prospect).reduce((s, t) => s + t.words, 0);
+  const total = repWords + prospectWords;
+  const repPct = Math.round((repWords / total) * 100);
+
+  // Detect objections in prospect turns
+  const objections = [];
+  for (const t of turns) {
+    if (t.speaker !== prospect) continue;
+    for (const [type, pattern] of Object.entries(OBJECTION_PATTERNS)) {
+      if (pattern.test(t.content)) {
+        objections.push({ type, quote: t.content.slice(0, 200), timestamp: t.timestamp });
+      }
+    }
+  }
+
+  // Detect buying signals in prospect turns
+  const signals = [];
+  for (const t of turns) {
+    if (t.speaker !== prospect) continue;
+    for (const [type, pattern] of Object.entries(BUYING_SIGNALS)) {
+      if (pattern.test(t.content)) {
+        signals.push({ type, quote: t.content.slice(0, 200), timestamp: t.timestamp });
+      }
+    }
+  }
+
+  // Score methodology coverage
+  const fullText = turns.map(t => t.content.toLowerCase()).join(' ');
+  let methodologyCoverage = {};
+  if (methodology === 'MEDDIC') {
+    methodologyCoverage = {
+      'Metrics': /\b(roi|metrics|kpi|measure|number|%|reduce|increase)\b/i.test(fullText),
+      'Economic Buyer': /\b(cfo|ceo|budget|sign-off|approve|economic buyer)\b/i.test(fullText),
+      'Decision Criteria': /\b(criteria|requirements|must have|evaluation)\b/i.test(fullText),
+      'Decision Process': /\b(process|steps|timeline|approval)\b/i.test(fullText),
+      'Identify Pain': /\b(pain|problem|challenge|struggle|frustrat|issue)\b/i.test(fullText),
+      'Champion': /\b(champion|advocate|supporter)\b/i.test(fullText),
+    };
+  } else if (methodology === 'BANT') {
+    methodologyCoverage = {
+      'Budget': /\b(budget|cost|price|spend|invest)\b/i.test(fullText),
+      'Authority': /\b(decision|authority|approve|cfo|ceo)\b/i.test(fullText),
+      'Need': /\b(need|want|pain|problem)\b/i.test(fullText),
+      'Timeline': /\b(timeline|when|deadline|q[1-4]|asap)\b/i.test(fullText),
+    };
+  } else {
+    methodologyCoverage = {
+      'Situation': true,
+      'Pain': /\b(pain|problem|challenge)/i.test(fullText),
+      'Impact': /\b(impact|cost|affect)/i.test(fullText),
+      'Critical Event': /\b(deadline|urgent|asap)/i.test(fullText),
+      'Decision': /\b(decision|approve|sign-off)/i.test(fullText),
+    };
+  }
+  const coveredCount = Object.values(methodologyCoverage).filter(Boolean).length;
+  const totalM = Object.keys(methodologyCoverage).length;
+
+  // Free tier: 3 dimensions
+  const dimensions = {
+    'Talk Ratio': scoreTalkRatio(repPct),
+    'Methodology Coverage': scoreMethodology(coveredCount, totalM),
+    'Engagement': scoreEngagement(turns.length, signals.length, objections.length),
+  };
+
+  const totalScore = Math.round(
+    Object.values(dimensions).reduce((s, d) => s + d.score, 0) / Object.keys(dimensions).length
+  );
+
+  // Quick win
+  const quickWin = generateQuickWin(dimensions, signals, objections, repPct, methodologyCoverage);
+
+  return {
+    totalScore,
+    dimensions,
+    metrics: {
+      talkRatio: repPct,
+      signals: signals.length,
+      objections: objections.length,
+    },
+    methodology: { name: methodology, coverage: methodologyCoverage, covered: coveredCount, total: totalM },
+    signals: signals.slice(0, 5),
+    objections: objections.slice(0, 5),
+    quickWin,
+    rep,
+    prospect,
+    duration: turns[turns.length - 1]?.timestamp || 'unknown',
+  };
+}
+
+function scoreTalkRatio(pct) {
+  if (pct >= 40 && pct <= 60) return { score: 100, status: 'good', note: 'Balanced' };
+  if (pct >= 30 && pct <= 70) return { score: 75, status: 'good', note: 'Acceptable' };
+  if (pct > 70) return { score: 50, status: 'warn', note: `Rep talked ${pct}% — too much. Discovery should be 30-50%.` };
+  return { score: 60, status: 'warn', note: `Rep talked ${pct}% — slightly low. Bring more structure.` };
+}
+
+function scoreMethodology(covered, total) {
+  const pct = (covered / total) * 100;
+  if (pct >= 90) return { score: 100, status: 'good', note: `${covered}/${total} covered` };
+  if (pct >= 70) return { score: 80, status: 'good', note: `${covered}/${total} covered` };
+  if (pct >= 50) return { score: 60, status: 'warn', note: `${covered}/${total} covered — gaps` };
+  return { score: 40, status: 'bad', note: `Only ${covered}/${total} covered` };
+}
+
+function scoreEngagement(turns, signals, objections) {
+  const ratio = signals / Math.max(objections, 1);
+  let score = 50;
+  if (turns > 8) score += 10;
+  if (turns > 15) score += 10;
+  if (ratio > 1) score += 20;
+  if (signals >= 3) score += 10;
+  return { score: Math.min(100, score), status: score >= 75 ? 'good' : 'warn', note: `${signals} signals, ${objections} objections` };
+}
+
+function generateQuickWin(dims, signals, objections, repPct, meth) {
+  if (repPct > 70) return { title: 'Listen more', body: `You talked ${repPct}% of the call. On the next call, aim for 40-50%. Ask 2 open-ended questions, then let the prospect talk.` };
+  const missingMethodology = Object.entries(meth).filter(([k, v]) => !v).map(([k]) => k);
+  if (missingMethodology.length > 0) {
+    return { title: `Cover ${missingMethodology[0]}`, body: `Your call didn't surface ${missingMethodology[0]}. Try asking: "${missingMethodology[0] === 'Budget' ? 'Have you allocated budget for this?' : missingMethodology[0] === 'Timeline' ? 'When are you looking to have this in place?' : 'Tell me more about how you make decisions like this.'}"` };
+  }
+  if (signals.length < 2) return { title: 'Create urgency', body: 'Few buying signals detected. Try asking: "What would it mean for your team if you could solve this in the next 30 days?"' };
+  if (objections.length > 3) return { title: 'Address objections head-on', body: `${objections.length} objections detected. Pick the top one and ask: "Can we spend 5 minutes on that specific concern?"` };
+  return { title: 'Lock the next step', body: 'End every call with a specific, dated next step: "Let me send a follow-up by EOD Thursday and we can book a demo for next Tuesday at 2pm."' };
+}
+
+function renderResult(result) {
+  if (result.error) {
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('output').style.display = 'block';
+    document.getElementById('output').innerHTML = `<div style="padding: 16px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; color: var(--red);">✗ ${result.error}</div>`;
+    return;
+  }
+
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('output').style.display = 'block';
+  window._lastResult = result;
+
+  const circumference = 2 * Math.PI * 70;
+  const offset = circumference - (result.totalScore / 100) * circumference;
+  const ringColor = result.totalScore >= 75 ? 'var(--green)' : result.totalScore >= 60 ? 'var(--yellow)' : 'var(--red)';
+
+  let html = `
+    <div class="score-display">
+      <div class="score-ring">
+        <svg width="160" height="160">
+          <circle class="bg-ring" cx="80" cy="80" r="70"></circle>
+          <circle class="fg-ring" cx="80" cy="80" r="70" stroke="${ringColor}" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"></circle>
+        </svg>
+        <div class="score-value">
+          <div class="score-number" style="color: ${ringColor}">${result.totalScore}</div>
+          <div class="score-label">out of 100</div>
+        </div>
+      </div>
+      <div class="verdict" style="color: ${ringColor}">${result.totalScore >= 75 ? 'Strong call' : result.totalScore >= 60 ? 'Solid with gaps' : 'Needs work'}</div>
+      <div class="verdict-desc">${result.rep} ↔ ${result.prospect} · ${result.duration}</div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric ${result.metrics.talkRatio <= 60 ? 'good' : 'warn'}">
+        <div class="metric-value">${result.metrics.talkRatio}%</div>
+        <div class="metric-label">Rep talked</div>
+      </div>
+      <div class="metric ${result.metrics.signals >= 3 ? 'good' : 'warn'}">
+        <div class="metric-value">${result.metrics.signals}</div>
+        <div class="metric-label">Buying signals</div>
+      </div>
+      <div class="metric ${result.metrics.objections <= 2 ? 'good' : 'warn'}">
+        <div class="metric-value">${result.metrics.objections}</div>
+        <div class="metric-label">Objections</div>
+      </div>
+    </div>
+
+    <div class="signals-list">
+      <h3>🟢 Buying signals (${result.signals.length})</h3>
+      ${result.signals.length === 0 ? '<div style="font-size: 13px; color: var(--text-muted);">No buying signals detected. Ask more about timeline, budget, and impact.</div>' :
+        result.signals.map(s => `<div class="signal"><div class="signal-type">${s.type}</div><div class="signal-quote">"${s.quote}"</div></div>`).join('')}
+    </div>
+
+    <div class="objections-list">
+      <h3>🟡 Objections (${result.objections.length})</h3>
+      ${result.objections.length === 0 ? '<div style="font-size: 13px; color: var(--text-muted);">No objections detected — either a great call or a sign of disengagement.</div>' :
+        result.objections.map(o => `<div class="objection"><div class="objection-type">${o.type}</div><div class="objection-quote">"${o.quote}"</div></div>`).join('')}
+    </div>
+
+    <div class="quick-win">
+      <h3>⚡ Quick win for the next call</h3>
+      <p><strong>${result.quickWin.title}.</strong> ${result.quickWin.body}</p>
+    </div>
+
+    <div class="gate">
+      <h3>🔓 Want the full 12-dimension analysis + coaching email?</h3>
+      <p>Free tier shows 3 dimensions. Full version covers: opening, discovery depth, active listening, pain articulation, stakeholder mapping, value articulation, objection handling, competitive positioning, next steps clarity, energy & tone, methodology compliance.</p>
+      <form class="gate-form" id="emailForm">
+        <input type="email" placeholder="you@company.com" required>
+        <button type="submit">Unlock full analysis →</button>
+      </form>
+    </div>
+
+    <div class="share-row">
+      <button class="share-btn" onclick="shareTwitter()">𝕏 Share score</button>
+      <button class="share-btn" onclick="downloadReport()">💾 Download .md</button>
+    </div>
+  `;
+
+  document.getElementById('output').innerHTML = html;
+  document.getElementById('emailForm')?.addEventListener('submit', handleEmail);
+}
+
+function shareTwitter() {
+  const r = window._lastResult;
+  if (!r) return;
+  const text = `Just scored a sales call ${r.totalScore}/100 with the free ship_faster.ai analyzer. ${r.metrics.signals} buying signals, ${r.metrics.objections} objections detected. 🔥
+
+Try it →`;
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent('https://coach.ship-faster.ai')}`, '_blank');
+}
+
+function downloadReport() {
+  const r = window._lastResult;
+  if (!r) return;
+  const md = `# Sales Call Report\n\n**Score:** ${r.totalScore}/100\n**Rep:** ${r.rep}\n**Prospect:** ${r.prospect}\n**Duration:** ${r.duration}\n\n## Metrics\n- Talk ratio: ${r.metrics.talkRatio}% (rep)\n- Buying signals: ${r.metrics.signals}\n- Objections: ${r.metrics.objections}\n\n## Buying Signals\n${r.signals.map(s => `- **${s.type}**: "${s.quote}"`).join('\n')}\n\n## Objections\n${r.objections.map(o => `- **${o.type}**: "${o.quote}"`).join('\n')}\n\n## Quick Win\n**${r.quickWin.title}.** ${r.quickWin.body}\n\n---\n\nGenerated at ${new Date().toISOString()}\nTool: https://coach.ship-faster.ai`;
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'sales-call-report.md';
+  a.click();
+}
+
+function handleEmail(e) {
+  e.preventDefault();
+  const email = e.target.querySelector('input').value;
+  const subs = JSON.parse(localStorage.getItem('call_analyzer_emails') || '[]');
+  subs.push({ email, score: window._lastResult?.totalScore, at: Date.now() });
+  localStorage.setItem('call_analyzer_emails', JSON.stringify(subs));
+  e.target.innerHTML = '<div style="color: var(--green); font-weight: 600; padding: 12px;">✓ Check your email for the full report link + discount code.</div>';
+}
+
+// Event listeners
+document.querySelectorAll('.method-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+document.getElementById('analyzeBtn').addEventListener('click', () => {
+  const text = document.getElementById('transcript').value.trim();
+  if (!text) { alert('Paste a transcript first.'); return; }
+  const btn = document.getElementById('analyzeBtn');
+  btn.disabled = true;
+  btn.textContent = 'Analyzing...';
+  const methodology = document.querySelector('.method-btn.active').dataset.meth;
+  setTimeout(() => {
+    const result = analyzeCall(text, methodology);
+    renderResult(result);
+    btn.disabled = false;
+    btn.textContent = 'Analyze Call →';
+  }, 600);
+});
+
+document.getElementById('loadExample').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('transcript').value = `[00:00:10] Sarah (Rep): Hey Mike, thanks for taking the time today. I saw that you guys are scaling your engineering team — congrats on the recent funding.
+
+[00:00:25] Mike (VP Engineering): Thanks Sarah, yeah we're hiring like crazy.
+
+[00:00:32] Sarah: Awesome. Before I jump in, can you tell me a bit about your current dev workflow and what's been most painful as you've scaled?
+
+[00:00:45] Mike: Honestly? Our code review process is killing us. We're using GitHub but the volume of PRs is just overwhelming. Engineers are reviewing 10+ PRs a day and quality is suffering.
+
+[00:01:10] Sarah: That's a real pain point. What does that cost you — do you have a sense of the engineering hours lost to inefficient reviews?
+
+[00:01:25] Mike: Hard to quantify but I bet we're losing 20-30 hours a week across the team.
+
+[00:01:40] Sarah: Wow, that's significant. And what have you tried so far to address it?
+
+[00:01:50] Mike: We looked at a tool called CodeReview Pro and one internally but neither really fit. They were either too complex or too basic.
+
+[00:02:10] Sarah: Got it. If we could show you a way to cut that 20-30 hours in half while improving review quality, is that something you'd want to evaluate?
+
+[00:02:25] Mike: Absolutely, that's exactly what we need. What does that look like?
+
+[00:02:35] Sarah: Let me walk you through how it works. Have you allocated budget for this kind of tool yet?
+
+[00:02:50] Mike: We've got budget approved for Q2 — probably $20-30K range. Our CTO is going to want to see a demo though.
+
+[00:03:10] Sarah: Perfect. I can get a demo set up with both you and your CTO next week. Does Tuesday or Wednesday work better?`;
+});
+</script>
+</body>
+</html>

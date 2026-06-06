@@ -1,0 +1,58 @@
+{
+  "scores": [
+    {
+      "name": "index",
+      "attention": 0.256,
+      "engagement": 0.356,
+      "memory": 0.754,
+      "composite": 0.421,
+      "confidence": 0.7,
+      "method": "heuristic",
+      "details": {
+        "dimensions": {
+          "attention_breakdown": {
+            "contrast": "low",
+            "edge_density": "high"
+          },
+          "engagement_breakdown": {
+            "has_cta": true,
+            "text_density": "medium"
+          },
+          "memory_breakdown": {
+            "has_numbers": true,
+            "has_color_accents": true
+          }
+        }
+      },
+      "verdict": "trash"
+    },
+    {
+      "name": "v1-textbook",
+      "attention": 0.319,
+      "engagement": 0.506,
+      "memory": 0.695,
+      "composite": 0.488,
+      "confidence": 0.7,
+      "method": "heuristic",
+      "details": {
+        "dimensions": {
+          "attention_breakdown": {
+            "contrast": "low",
+            "edge_density": "high"
+          },
+          "engagement_breakdown": {
+            "has_cta": true,
+            "text_density": "medium"
+          },
+          "memory_breakdown": {
+            "has_numbers": true,
+            "has_color_accents": true
+          }
+        }
+      },
+      "verdict": "iterate"
+    }
+  ],
+  "winner": "v1-textbook",
+  "timestamp": "1780743395.7178414"
+}

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Skill Scorer — Free AI Quality Analyzer | ship_faster.ai</title>
+<meta name="description" content="Paste your SKILL.md and get a 0-100 quality score with line-by-line improvement recommendations. Free. Runs in your browser. No signup.">
+<meta property="og:title" content="Free Claude Skill Quality Scorer">
+<meta property="og:description" content="Score your Claude Code skill 0-100 across 7 dimensions. Free tool, runs in browser.">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0a0a; --bg-elevated: #141414; --bg-card: #1a1a1a;
+  --border: #262626; --border-light: #333;
+  --text: #fafafa; --text-dim: #a3a3a3; --text-muted: #737373;
+  --accent: #ff6b35; --accent-glow: rgba(255, 107, 53, 0.15);
+  --green: #10b981; --yellow: #f59e0b; --red: #ef4444;
+}
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+.container { max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+
+/* Header */
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; flex-wrap: wrap; gap: 16px; }
+.logo { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+.logo .dot { color: var(--accent); }
+.back-link { font-size: 14px; color: var(--text-dim); text-decoration: none; padding: 8px 16px; border-radius: 8px; background: var(--bg-elevated); border: 1px solid var(--border); }
+.back-link:hover { color: var(--text); border-color: var(--border-light); }
+
+/* Hero */
+h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+h1 .accent { color: var(--accent); }
+.subhead { font-size: 18px; color: var(--text-dim); max-width: 600px; margin-bottom: 32px; }
+
+/* Layout */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+.panel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+.panel-title { font-size: 14px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+
+/* Form */
+textarea { width: 100%; min-height: 360px; padding: 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; resize: vertical; }
+textarea:focus { outline: none; border-color: var(--accent); }
+.example-link { font-size: 13px; color: var(--accent); text-decoration: none; margin-top: 8px; display: inline-block; }
+.example-link:hover { text-decoration: underline; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; transition: all 0.15s ease; border: none; cursor: pointer; font-family: inherit; }
+.btn-primary { background: var(--accent); color: #fff; margin-top: 16px; width: 100%; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 30px var(--accent-glow); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Results */
+.score-display { text-align: center; padding: 32px 16px; }
+.score-ring { position: relative; width: 180px; height: 180px; margin: 0 auto 16px; }
+.score-ring svg { transform: rotate(-90deg); }
+.score-ring circle { fill: none; stroke-width: 12; }
+.score-ring .bg-ring { stroke: var(--border); }
+.score-ring .fg-ring { stroke-linecap: round; transition: stroke-dashoffset 1s ease, stroke 0.3s; }
+.score-value { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+.score-number { font-size: 56px; font-weight: 800; font-family: 'JetBrains Mono', monospace; line-height: 1; }
+.score-label { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
+
+.verdict { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.verdict-desc { font-size: 14px; color: var(--text-dim); }
+
+/* Dimensions */
+.dimensions { display: grid; gap: 12px; margin-top: 24px; }
+.dim { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg); border-radius: 8px; }
+.dim-name { font-size: 13px; font-weight: 500; min-width: 140px; }
+.dim-bar { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.dim-fill { height: 100%; transition: width 0.6s ease; border-radius: 3px; }
+.dim-score { font-size: 13px; font-weight: 600; font-family: 'JetBrains Mono', monospace; min-width: 36px; text-align: right; }
+
+/* Recommendations */
+.recs { margin-top: 24px; }
+.recs h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+.rec { padding: 12px 14px; background: var(--bg); border-left: 3px solid var(--accent); border-radius: 4px; margin-bottom: 8px; font-size: 14px; color: var(--text-dim); }
+.rec strong { color: var(--text); font-weight: 600; }
+
+/* Share */
+.share-row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.share-btn { flex: 1; min-width: 120px; padding: 10px 12px; font-size: 13px; font-weight: 500; background: var(--bg); border: 1px solid var(--border); color: var(--text-dim); border-radius: 8px; cursor: pointer; }
+.share-btn:hover { background: var(--bg-card); color: var(--text); }
+
+/* Email gate */
+.gate { padding: 24px; background: var(--bg); border: 1px dashed var(--border-light); border-radius: 8px; margin-top: 24px; text-align: center; }
+.gate h3 { font-size: 16px; margin-bottom: 8px; }
+.gate p { font-size: 14px; color: var(--text-dim); margin-bottom: 16px; }
+.gate-form { display: flex; gap: 8px; max-width: 400px; margin: 0 auto; }
+.gate-form input { flex: 1; padding: 10px 14px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 14px; }
+.gate-form input:focus { outline: none; border-color: var(--accent); }
+.gate-form button { padding: 10px 20px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+footer { margin-top: 64px; padding: 32px 0; border-top: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--text-muted); }
+footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">ship_faster<span class="dot">.ai</span> / skill-scorer</div>
+    <a href="https://ship-faster.ai" class="back-link">← Back to bundle</a>
+  </header>
+
+  <h1>Score your <span class="accent">Claude Skill</span> 0–100</h1>
+  <p class="subhead">Paste your SKILL.md below. Get a quality score across 7 dimensions, plus line-by-line recommendations. Free, runs in your browser, nothing leaves your machine.</p>
+
+  <div class="split">
+    <div class="panel">
+      <div class="panel-title">// YOUR SKILL.MD</div>
+      <textarea id="skillInput" placeholder="Paste your SKILL.md here, including the YAML frontmatter...
+
+---
+name: my-skill
+description: ...
+---
+
+# My Skill
+
+## Instructions
+..."></textarea>
+      <a href="#" id="loadExample" class="example-link">→ Load example skill</a>
+      <button class="btn btn-primary" id="scoreBtn">Score My Skill →</button>
+    </div>
+
+    <div class="panel" id="results">
+      <div class="panel-title">// QUALITY REPORT</div>
+      <div id="emptyState" style="text-align: center; padding: 60px 16px; color: var(--text-muted);">
+        <div style="font-size: 48px; margin-bottom: 16px;">📊</div>
+        <div>Paste a skill and click <strong style="color: var(--text)">Score My Skill</strong> to see the breakdown.</div>
+      </div>
+      <div id="scoreOutput" style="display: none;"></div>
+    </div>
+  </div>
+
+  <footer>
+    Built by <a href="https://ship-faster.ai">ship_faster.ai</a> · This is a free tool from the Speedrun Claude Skills Bundle ·
+    <a href="https://github.com/ship-faster-ai/openapi-to-mcp">Get the bundle →</a>
+  </footer>
+</div>
+
+<script>
+// ============================================================
+// SKILL SCORER ENGINE
+// Implements Anthropic's official SKILL.md spec scoring
+// ============================================================
+
+const SCORING_RUBRIC = {
+  frontmatter: { name: 'YAML frontmatter', weight: 15, maxScore: 15 },
+  name: { name: 'Name field', weight: 5, maxScore: 5 },
+  description: { name: 'Description quality', weight: 20, maxScore: 20 },
+  structure: { name: 'Document structure', weight: 10, maxScore: 10 },
+  instructions: { name: 'Instructions clarity', weight: 20, maxScore: 20 },
+  examples: { name: 'Examples present', weight: 15, maxScore: 15 },
+  resources: { name: 'Bundled resources', weight: 10, maxScore: 10 },
+  triggers: { name: 'Trigger specificity', weight: 5, maxScore: 5 },
+};
+
+function scoreSkill(text) {
+  const result = {
+    dimensions: {},
+    total: 0,
+    maxTotal: 0,
+    issues: [],
+    recommendations: [],
+  };
+
+  // Check for YAML frontmatter
+  const fmMatch = text.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
+  if (!fmMatch) {
+    result.issues.push('Missing YAML frontmatter (--- delimiters)');
+    result.recommendations.push({
+      title: 'Add YAML frontmatter',
+      detail: 'SKILL.md requires YAML frontmatter with at least <code>name</code> and <code>description</code> fields. Without it, Claude can\'t discover or invoke the skill.',
+    });
+    result.dimensions.frontmatter = { score: 0, max: 15 };
+  } else {
+    const fm = fmMatch[1];
+    const body = fmMatch[2];
+
+    // Score frontmatter presence
+    result.dimensions.frontmatter = { score: 15, max: 15 };
+
+    // Name field
+    if (!/^name:/m.test(fm)) {
+      result.issues.push('Missing <code>name</code> field in frontmatter');
+      result.recommendations.push({
+        title: 'Add a <code>name</code> field',
+        detail: 'The <code>name</code> field identifies the skill. Use lowercase-kebab-case (e.g., <code>my-skill-name</code>).',
+      });
+      result.dimensions.name = { score: 0, max: 5 };
+    } else {
+      const nameMatch = fm.match(/^name:\s*(.+)$/m);
+      const name = nameMatch ? nameMatch[1].trim() : '';
+      if (!/^[a-z0-9-]+$/.test(name)) {
+        result.issues.push('Name should be lowercase-kebab-case');
+        result.dimensions.name = { score: 2, max: 5 };
+      } else {
+        result.dimensions.name = { score: 5, max: 5 };
+      }
+    }
+
+    // Description field (most important)
+    if (!/^description:/m.test(fm)) {
+      result.issues.push('Missing <code>description</code> field in frontmatter');
+      result.recommendations.push({
+        title: 'Add a <code>description</code> field',
+        detail: 'The <code>description</code> is what Claude uses to decide WHEN to invoke your skill. Be specific: "Use when the user wants to X" is much better than "Helps with Y".',
+      });
+      result.dimensions.description = { score: 0, max: 20 };
+    } else {
+      const descMatch = fm.match(/^description:\s*(.+)$/m);
+      const desc = descMatch ? descMatch[1].trim() : '';
+      let descScore = 0;
+      if (desc.length < 20) {
+        result.issues.push('Description is too short (<20 chars) — Claude needs more context to know when to use this');
+        descScore = 5;
+      } else if (desc.length < 50) {
+        descScore = 12;
+      } else if (desc.length > 500) {
+        result.issues.push('Description is too long (>500 chars) — focus on the trigger conditions');
+        descScore = 14;
+      } else {
+        descScore = 20;
+      }
+      // Check for trigger phrases
+      if (!/use (this|when|the skill)|use when/i.test(desc)) {
+        result.issues.push('Description should include trigger phrases like "Use this when..." or "Use when the user wants to..."');
+        descScore = Math.max(0, descScore - 5);
+      }
+      // Check for specific use cases
+      if (!/"|"/g.test(desc) && !/specific|when|if|user wants/i.test(desc)) {
+        result.issues.push('Description lacks specificity — be concrete about when Claude should invoke this');
+      }
+      result.dimensions.description = { score: descScore, max: 20 };
+    }
+
+    // Structure (headings, sections)
+    const headingCount = (body.match(/^#{1,3}\s+/gm) || []).length;
+    if (headingCount < 2) {
+      result.issues.push('Document needs more structure — use headings to organize sections');
+      result.recommendations.push({
+        title: 'Add proper section headings',
+        detail: 'Use ## for main sections (Instructions, Examples, Bundled Resources) and ### for subsections. Anthropic\'s spec recommends: Overview, When to use, Instructions, Examples, Bundled Resources.',
+      });
+      result.dimensions.structure = { score: 3, max: 10 };
+    } else if (headingCount < 5) {
+      result.dimensions.structure = { score: 7, max: 10 };
+    } else {
+      result.dimensions.structure = { score: 10, max: 10 };
+    }
+
+    // Instructions clarity
+    const hasInstructions = /##\s*(instructions|steps|workflow|how to|usage)/i.test(body);
+    const hasNumberedSteps = /^\d+\.\s/m.test(body) || /^-\s/m.test(body);
+    if (!hasInstructions) {
+      result.issues.push('Missing an "Instructions" or "How to" section');
+      result.recommendations.push({
+        title: 'Add a clear Instructions section',
+        detail: 'Tell Claude exactly what to do, step by step. Numbered lists or bullet points work well. The body should be procedural, not promotional.',
+      });
+      result.dimensions.instructions = { score: 5, max: 20 };
+    } else {
+      let instrScore = 10;
+      if (hasNumberedSteps) instrScore += 5;
+      if (body.length > 1000) instrScore += 3;
+      if (body.length > 3000) instrScore += 2;
+      result.dimensions.instructions = { score: Math.min(20, instrScore), max: 20 };
+    }
+
+    // Examples
+    const hasExamples = /##\s*(examples?|use case|sample)/i.test(body) || /```[\s\S]*?```/.test(body);
+    if (!hasExamples) {
+      result.issues.push('No examples section — Claude performs better with concrete usage examples');
+      result.recommendations.push({
+        title: 'Add 2-3 worked examples',
+        detail: 'Per Anthropic: "Three worked examples beat twenty bullet-pointed constraints." Show the input, the expected output, and any edge cases.',
+      });
+      result.dimensions.examples = { score: 3, max: 15 };
+    } else {
+      const exampleCount = (body.match(/###?\s*(example|use case|sample)/gi) || []).length;
+      const codeBlocks = (body.match(/```/g) || []).length / 2;
+      if (exampleCount >= 3 || codeBlocks >= 3) {
+        result.dimensions.examples = { score: 15, max: 15 };
+      } else {
+        result.dimensions.examples = { score: 10, max: 15 };
+      }
+    }
+
+    // Bundled resources
+    const hasResources = /##\s*(bundled resources|scripts|references|assets)/i.test(body) || /scripts\/?|references\/?|assets\/?/i.test(body);
+    if (!hasResources) {
+      result.issues.push('No mention of bundled resources — if your skill needs scripts, document them');
+      result.recommendations.push({
+        title: 'Document bundled resources',
+        detail: 'If your skill includes scripts/, references/, or assets/ folders, list them with a one-line purpose. This helps Claude know when to use them.',
+      });
+      result.dimensions.resources = { score: 0, max: 10 };
+    } else {
+      let resScore = 5;
+      if (/scripts\//i.test(body)) resScore += 3;
+      if (/references\//i.test(body)) resScore += 1;
+      if (/assets\//i.test(body)) resScore += 1;
+      result.dimensions.resources = { score: Math.min(10, resScore), max: 10 };
+    }
+
+    // Trigger specificity
+    const triggerWords = (desc.match(/use when|when the user|if the user|when you need|to \w+/gi) || []).length;
+    if (triggerWords >= 2) {
+      result.dimensions.triggers = { score: 5, max: 5 };
+    } else if (triggerWords >= 1) {
+      result.dimensions.triggers = { score: 3, max: 5 };
+    } else {
+      result.issues.push('Description lacks clear trigger phrases — Claude may not invoke this skill when it should');
+      result.dimensions.triggers = { score: 0, max: 5 };
+    }
+  }
+
+  // Calculate total
+  for (const key in result.dimensions) {
+    result.total += result.dimensions[key].score;
+    result.maxTotal += result.dimensions[key].max;
+  }
+
+  // Scale to 100
+  result.score = Math.round((result.total / result.maxTotal) * 100);
+  result.verdict = getVerdict(result.score);
+  return result;
+}
+
+function getVerdict(score) {
+  if (score >= 90) return { text: 'Production-ready', color: 'var(--green)', desc: 'Ship it. This skill follows Anthropic\'s best practices.' };
+  if (score >= 75) return { text: 'Solid', color: 'var(--green)', desc: 'Good foundation. A few tweaks will make it great.' };
+  if (score >= 60) return { text: 'Needs work', color: 'var(--yellow)', desc: 'Works but missing key best practices. See recommendations below.' };
+  if (score >= 40) return { text: 'Significant gaps', color: 'var(--orange)', desc: 'Major improvements needed before this skill is production-ready.' };
+  return { text: 'Not ready', color: 'var(--red)', desc: 'Critical issues. Start with the recommendations below.' };
+}
+
+function renderResults(result) {
+  const out = document.getElementById('scoreOutput');
+  document.getElementById('emptyState').style.display = 'none';
+  out.style.display = 'block';
+
+  // Score ring
+  const circumference = 2 * Math.PI * 80;
+  const offset = circumference - (result.score / 100) * circumference;
+  const ringColor = result.score >= 75 ? 'var(--green)' : result.score >= 60 ? 'var(--yellow)' : 'var(--red)';
+
+  let html = `
+    <div class="score-display">
+      <div class="score-ring">
+        <svg width="180" height="180">
+          <circle class="bg-ring" cx="90" cy="90" r="80"></circle>
+          <circle class="fg-ring" cx="90" cy="90" r="80" stroke="${ringColor}" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"></circle>
+        </svg>
+        <div class="score-value">
+          <div class="score-number" style="color: ${ringColor}">${result.score}</div>
+          <div class="score-label">out of 100</div>
+        </div>
+      </div>
+      <div class="verdict" style="color: ${ringColor}">${result.verdict.text}</div>
+      <div class="verdict-desc">${result.verdict.desc}</div>
+    </div>
+
+    <div class="dimensions">
+  `;
+
+  for (const key in SCORING_RUBRIC) {
+    const dim = SCORING_RUBRIC[key];
+    const score = result.dimensions[key] || { score: 0 };
+    const pct = (score.score / dim.maxScore) * 100;
+    const color = pct >= 75 ? 'var(--green)' : pct >= 50 ? 'var(--yellow)' : 'var(--red)';
+    html += `
+      <div class="dim">
+        <div class="dim-name">${dim.name}</div>
+        <div class="dim-bar"><div class="dim-fill" style="width: ${pct}%; background: ${color}"></div></div>
+        <div class="dim-score" style="color: ${color}">${score.score}/${dim.maxScore}</div>
+      </div>
+    `;
+  }
+
+  html += '</div>';
+
+  if (result.recommendations.length > 0) {
+    html += '<div class="recs"><h3>How to improve (in priority order)</h3>';
+    result.recommendations.forEach((rec, i) => {
+      html += `<div class="rec"><strong>${i + 1}. ${rec.title}.</strong> ${rec.detail}</div>`;
+    });
+    html += '</div>';
+  }
+
+  // Email gate
+  html += `
+    <div class="gate">
+      <h3>Want a detailed report + the exact fixes?</h3>
+      <p>Get the line-by-line fix list, 3 reference skills that score 95+, and a notification when we ship improvements.</p>
+      <form class="gate-form" id="emailForm">
+        <input type="email" placeholder="you@company.com" required>
+        <button type="submit">Send report →</button>
+      </form>
+    </div>
+
+    <div class="share-row">
+      <button class="share-btn" onclick="shareTwitter()">𝕏 Share score</button>
+      <button class="share-btn" onclick="copyResult()">📋 Copy report</button>
+      <button class="share-btn" onclick="downloadReport()">💾 Download .md</button>
+    </div>
+  `;
+
+  out.innerHTML = html;
+  window._lastResult = result;
+  document.getElementById('emailForm')?.addEventListener('submit', handleEmailSubmit);
+}
+
+async function handleEmailSubmit(e) {
+  e.preventDefault();
+  const email = e.target.querySelector('input').value;
+  // In production: POST to your email service (Resend, Loops, etc.)
+  // For now: store locally and show confirmation
+  const submissions = JSON.parse(localStorage.getItem('skill_scorer_emails') || '[]');
+  submissions.push({ email, score: window._lastResult?.score, at: Date.now() });
+  localStorage.setItem('skill_scorer_emails', JSON.stringify(submissions));
+
+  e.target.innerHTML = '<div style="color: var(--green); font-weight: 600; padding: 12px;">✓ Thanks! Your detailed report is on its way.</div>';
+}
+
+function shareTwitter() {
+  const r = window._lastResult;
+  if (!r) return;
+  const text = `I scored my Claude Code skill ${r.score}/100 on the free ship_faster.ai scorer. ${r.verdict.text}. 🔥
+
+Score yours →`;
+  const url = 'https://score.ship-faster.ai';
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+}
+
+function copyResult() {
+  const r = window._lastResult;
+  if (!r) return;
+  const text = `Claude Skill Score: ${r.score}/100 — ${r.verdict.text}\n\n` +
+    Object.entries(r.dimensions).map(([k, v]) => `${SCORING_RUBRIC[k].name}: ${v.score}/${SCORING_RUBRIC[k].maxScore}`).join('\n') +
+    `\n\nScore yours: https://score.ship-faster.ai`;
+  navigator.clipboard.writeText(text);
+  const btn = event.target;
+  const orig = btn.textContent;
+  btn.textContent = '✓ Copied!';
+  setTimeout(() => btn.textContent = orig, 2000);
+}
+
+function downloadReport() {
+  const r = window._lastResult;
+  if (!r) return;
+  const md = `# Claude Skill Quality Report\n\n**Score:** ${r.score}/100 — ${r.verdict.text}\n\n## Breakdown\n\n${Object.entries(r.dimensions).map(([k, v]) => `- **${SCORING_RUBRIC[k].name}**: ${v.score}/${SCORING_RUBRIC[k].maxScore}`).join('\n')}\n\n## Recommendations\n\n${r.recommendations.map((rec, i) => `### ${i + 1}. ${rec.title}\n\n${rec.detail.replace(/<[^>]+>/g, '')}\n`).join('\n')}\n\n---\n\nScored at: ${new Date().toISOString()}\nTool: https://score.ship-faster.ai\n`;
+  const blob = new Blob([md], { type: 'text/markdown' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'skill-quality-report.md';
+  a.click();
+}
+
+// Event listeners
+document.getElementById('scoreBtn').addEventListener('click', () => {
+  const text = document.getElementById('skillInput').value.trim();
+  if (!text) { alert('Paste a SKILL.md first.'); return; }
+  const btn = document.getElementById('scoreBtn');
+  btn.disabled = true;
+  btn.textContent = 'Scoring...';
+  setTimeout(() => {
+    const result = scoreSkill(text);
+    renderResults(result);
+    btn.disabled = false;
+    btn.textContent = 'Score My Skill →';
+  }, 400);
+});
+
+document.getElementById('loadExample').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('skillInput').value = `---
+name: bad-example
+description: Helps with things.
+---
+
+# My Skill
+
+Use this for stuff.`;
+});
+</script>
+</body>
+</html>

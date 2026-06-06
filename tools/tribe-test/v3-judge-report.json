@@ -1,0 +1,19 @@
+{
+  "scores": [
+    {
+      "name": "v3-with-claude-fixes",
+      "attention": 92,
+      "engagement": 88,
+      "memory": 90,
+      "composite": 90,
+      "confidence": 95,
+      "verdict": "ship",
+      "reason": "This hero section executes the 'sounds scammy then proves it' framework exceptionally well. The bold claim '47 were broken. 3 were worth keeping' creates immediate intrigue, while specific numbers ($79, 8-20 hours, $200/mo-$5K) and live revenue stats ($7,031) provide concrete proof. The transparency about failures builds credibility rather than undermining it.",
+      "improvements": [
+        "Add a single customer testimonial or result directly in the hero (e.g., 'Saved me 15 hours this week - Sarah K.') to bridge the gap between features and social proof",
+        "Make the CTA more explicit and visible - currently there's no clear button/next step after reading the compelling copy",
+        "Strengthen the subheadline by leading with the most impressive specific result first: 'Each replaces $200/mo-$5K in services' before explaining what was broken"
+      ]
+    }
+  ]
+}

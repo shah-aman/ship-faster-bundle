@@ -1,0 +1,79 @@
+{
+  "scores": [
+    {
+      "name": "hero-d-curated",
+      "attention": 92,
+      "engagement": 88,
+      "memory": 90,
+      "composite": 90,
+      "confidence": 95,
+      "verdict": "ship",
+      "reason": "Exceptional execution of the 'sounds scammy then prove it' framework. The headline leads with a bold claim (50 skills tested, only 3 worth it) then immediately backs it with brutal honesty and specific ROI numbers. The subtext provides concrete proof points that transform skepticism into credibility. Strong social proof metrics add urgency.",
+      "improvements": [
+        "Add a specific time-bound element to the CTA like 'Join 1,247 users who grabbed this in the last 30 days' to create FOMO and make the social proof feel more immediate",
+        "Include a micro-commitment option between the two CTAs, such as 'See which 47 I rejected' to capture the curious-but-not-ready segment and build email list",
+        "Strengthen the '$200/mo-$5K in services' claim with a quick visual comparison or icon showing 'Monthly subscription vs One-time $79' to make the value contrast more visceral at a glance"
+      ]
+    },
+    {
+      "name": "hero-a-current",
+      "attention": 85,
+      "engagement": 78,
+      "memory": 82,
+      "composite": 82,
+      "confidence": 90,
+      "verdict": "ship",
+      "reason": "Strong result-first headline with specific numbers ($79, $5K, 20hrs) that creates immediate value anchoring. The 'scammy then prove it' framework is well-executed with concrete social proof (1,249 users, 89 bundles, $7,031 revenue). The two-CTA approach (paid + free) reduces friction effectively.",
+      "improvements": [
+        "Add visual proof above the fold - screenshot of the actual Claude skills interface or a testimonial with avatar/name to make '1,249 users' feel real, not just a number",
+        "Strengthen the subheadline specificity: replace 'They save me hours' with exact time savings like 'They save me 8 hours/week' to match the rest of the quantified claims",
+        "Make the revenue proof more prominent and credible by adding '($7,031 LIVE)' with a pulsing indicator or showing real-time counter to leverage the existing live tracking mentioned in the pill badge"
+      ]
+    },
+    {
+      "name": "hero-b-built-this",
+      "attention": 85,
+      "engagement": 78,
+      "memory": 82,
+      "composite": 82,
+      "confidence": 90,
+      "verdict": "ship",
+      "reason": "Strong result-first headline with specific price anchor ($79) and concrete social proof (89 bundles, $7K revenue). The 'built for myself' angle creates authenticity and the Pieter Levels energy is palpable. However, 'Claude skills' and 'print leads' lack clarity\u2014what exactly do they do?",
+      "improvements": [
+        "Make the value proposition concrete: Replace 'Claude skills that print leads' with specific outcomes like 'Claude skills that generated 247 leads in 30 days' or 'automate cold outreach, qualify prospects, write follow-ups'",
+        "Strengthen the proof: Add a mini testimonial or screenshot showing actual results ('John made $2.3K in first week') above the CTA to bridge credibility gap between your success and theirs",
+        "Clarify the 'AI stack' positioning: Add one line explaining what these skills DO in plain language\u2014'Automate your entire lead gen pipeline' or 'Clone my exact AI workflow that books 5 demos/day'"
+      ]
+    },
+    {
+      "name": "hero-e-unfair",
+      "attention": 92,
+      "engagement": 88,
+      "memory": 85,
+      "composite": 88,
+      "confidence": 95,
+      "verdict": "ship",
+      "reason": "Exceptional execution of the 'sounds scammy then prove it' framework. The $7K earnings claim with live revenue counter ($7,031) and social proof (89 bundles sold, 1,247 users) creates powerful credibility. Specific price anchor ($79) and concrete deliverables (27 Python scripts) overcome skepticism effectively.",
+      "improvements": [
+        "Add a specific timeframe to '$7K last month' (e.g., 'March 2024' or '30 days') to increase verifiability and urgency",
+        "Include a micro-testimonial or result screenshot above the fold (e.g., '\"Made my first $500 in week 2\" - @username') to add human validation",
+        "Strengthen the 'Show me the free tools first' CTA by adding expected value (e.g., 'Show me the free tools first (3 lead-gen scripts, no signup)')"
+      ]
+    },
+    {
+      "name": "hero-c-stop-doing",
+      "attention": 85,
+      "engagement": 78,
+      "memory": 82,
+      "composite": 82,
+      "confidence": 90,
+      "verdict": "ship",
+      "reason": "Strong execution of 'scammy-then-prove-it' framework with specific pain points (20 hours, $200/mo, $3K audit) and aggressive pricing anchor. The strikethrough creates curiosity and the lived social proof ($7,031 revenue) validates claims. However, 'Claude skills' may confuse non-technical audiences and the value proposition could be tightened.",
+      "improvements": [
+        "Replace 'Claude skills' with concrete deliverable (e.g., 'Stop building custom prompts from scratch. Buy 3 production-ready AI automations for $79') to clarify what buyers actually get",
+        "Add micro-proof element near the $79 price point (e.g., '\u2605\u2605\u2605\u2605\u2605 4.9/5 from 89 buyers' or 'Used by 1,247 developers') to reduce purchase friction at decision moment",
+        "Strengthen the quantified outcome in subheading: change 'Stop the bleeding' to specific time/money saved (e.g., 'Save 20+ hours per project. Recoup your investment in 2.4 days') to make ROI immediately calculable"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+playwright>=1.40
+Pillow>=10.0
+numpy>=1.24
+# Optional: for TRIBE v2 mode
+# torch>=2.1
+# tribev2 @ git+https://github.com/facebookresearch/tribev2.git
+# transformers>=4.40
+# huggingface_hub>=0.20

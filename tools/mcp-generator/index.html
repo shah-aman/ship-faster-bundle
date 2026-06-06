@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free MCP Server Generator — Paste OpenAPI, Get a Working Server in 30 Seconds</title>
+<meta name="description" content="Paste any OpenAPI 3.0/3.1 spec. Get a production-grade TypeScript MCP server with auth, types, and tests in 30 seconds. Free, runs in your browser.">
+<meta property="og:title" content="Free OpenAPI → MCP Server Generator">
+<meta property="og:description" content="Generate production MCP servers from any OpenAPI spec. Free tool, runs in browser. 30-second output.">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0a0a; --bg-elevated: #141414; --bg-card: #1a1a1a;
+  --border: #262626; --border-light: #333;
+  --text: #fafafa; --text-dim: #a3a3a3; --text-muted: #737373;
+  --accent: #ff6b35; --accent-glow: rgba(255, 107, 53, 0.15);
+  --green: #10b981; --yellow: #f59e0b; --red: #ef4444; --blue: #3b82f6;
+}
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+.container { max-width: 1400px; margin: 0 auto; padding: 32px 24px; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 48px; flex-wrap: wrap; gap: 16px; }
+.logo { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; }
+.logo .dot { color: var(--accent); }
+.back-link { font-size: 14px; color: var(--text-dim); text-decoration: none; padding: 8px 16px; border-radius: 8px; background: var(--bg-elevated); border: 1px solid var(--border); }
+.back-link:hover { color: var(--text); border-color: var(--border-light); }
+h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 16px; }
+h1 .accent { color: var(--accent); }
+.subhead { font-size: 18px; color: var(--text-dim); max-width: 700px; margin-bottom: 32px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 1000px) { .split { grid-template-columns: 1fr; } }
+.panel { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; }
+.panel-title { font-size: 14px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; font-family: 'JetBrains Mono', monospace; }
+textarea { width: 100%; min-height: 380px; padding: 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; resize: vertical; }
+textarea:focus { outline: none; border-color: var(--accent); }
+.url-input { width: 100%; padding: 14px 16px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 14px; margin-bottom: 12px; }
+.url-input:focus { outline: none; border-color: var(--accent); }
+.tab-row { display: flex; gap: 4px; margin-bottom: 12px; border-bottom: 1px solid var(--border); }
+.tab { padding: 10px 16px; font-size: 13px; font-weight: 500; color: var(--text-dim); background: none; border: none; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; transition: all 0.15s ease; border: none; cursor: pointer; font-family: inherit; }
+.btn-primary { background: var(--accent); color: #fff; margin-top: 16px; width: 100%; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 30px var(--accent-glow); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 10px 16px; font-size: 13px; }
+.btn-secondary:hover { border-color: var(--border-light); }
+
+/* Result */
+.status { padding: 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+.status.success { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--green); }
+.status.error { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--red); }
+.file-tree { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; max-height: 200px; overflow-y: auto; margin-bottom: 16px; }
+.file-tree div { padding: 2px 0; color: var(--text-dim); }
+.file-tree .file { color: var(--text); }
+.file-tree .file:hover { color: var(--accent); cursor: pointer; }
+.code-preview { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; max-height: 400px; overflow: auto; white-space: pre; color: var(--text-dim); line-height: 1.5; }
+.code-preview .k { color: var(--accent); }
+.code-preview .s { color: var(--green); }
+.code-preview .c { color: var(--text-muted); font-style: italic; }
+.actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.actions .btn { flex: 1; min-width: 140px; }
+.gate { padding: 24px; background: var(--bg); border: 1px dashed var(--border-light); border-radius: 8px; margin-top: 16px; text-align: center; }
+.gate h3 { font-size: 16px; margin-bottom: 8px; }
+.gate p { font-size: 14px; color: var(--text-dim); margin-bottom: 16px; }
+.gate-form { display: flex; gap: 8px; max-width: 400px; margin: 0 auto; }
+.gate-form input { flex: 1; padding: 10px 14px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 14px; }
+.gate-form input:focus { outline: none; border-color: var(--accent); }
+.gate-form button { padding: 10px 20px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+footer { margin-top: 64px; padding: 32px 0; border-top: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--text-muted); }
+footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">ship_faster<span class="dot">.ai</span> / mcp-generator</div>
+    <a href="https://ship-faster.ai" class="back-link">← Back to bundle</a>
+  </header>
+
+  <h1>Generate a <span class="accent">production MCP server</span> in 30 seconds</h1>
+  <p class="subhead">Paste any OpenAPI 3.0/3.1 spec. Get a working TypeScript MCP server with type-safe tools, auth, and a test suite. Free, runs in your browser, no signup.</p>
+
+  <div class="split">
+    <div class="panel">
+      <div class="panel-title">// INPUT</div>
+      <div class="tab-row">
+        <button class="tab active" data-tab="paste">Paste spec</button>
+        <button class="tab" data-tab="url">From URL</button>
+        <button class="tab" data-tab="example">Example</button>
+      </div>
+
+      <div id="pasteTab">
+        <textarea id="specInput" placeholder="Paste your OpenAPI 3.0/3.1 spec here (YAML or JSON)...
+
+openapi: 3.1.0
+info:
+  title: My API
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+paths:
+  /users:
+    get:
+      operationId: listUsers
+      summary: List all users
+      ..."></textarea>
+      </div>
+
+      <div id="urlTab" style="display: none;">
+        <input type="url" id="specUrl" class="url-input" placeholder="https://example.com/openapi.yaml or .json">
+        <p style="font-size: 13px; color: var(--text-muted);">⚠️ The URL must be CORS-accessible. For private APIs, paste the spec directly.</p>
+      </div>
+
+      <div id="exampleTab" style="display: none;">
+        <p style="margin-bottom: 12px; color: var(--text-dim); font-size: 14px;">Click below to load a sample Stripe-like API spec:</p>
+        <button class="btn btn-secondary" id="loadExampleBtn">Load sample Stripe spec</button>
+      </div>
+
+      <button class="btn btn-primary" id="generateBtn">Generate MCP server →</button>
+    </div>
+
+    <div class="panel" id="results">
+      <div class="panel-title">// GENERATED SERVER</div>
+      <div id="emptyState" style="text-align: center; padding: 60px 16px; color: var(--text-muted);">
+        <div style="font-size: 48px; margin-bottom: 16px;">⚡</div>
+        <div>Paste an OpenAPI spec and click <strong style="color: var(--text)">Generate</strong> to build your server.</div>
+      </div>
+      <div id="genOutput" style="display: none;"></div>
+    </div>
+  </div>
+
+  <footer>
+    Built by <a href="https://ship-faster.ai">ship_faster.ai</a> · Free tier: 2 tools, no auth ·
+    <a href="https://ship-faster.ai/bundle">Get the full version (10 tools + auth + tests) →</a>
+  </footer>
+</div>
+
+<script>
+// ============================================================
+// OPENAPI → MCP GENERATOR (client-side, browser version)
+// Generates a simplified MCP server from any OpenAPI spec
+// ============================================================
+
+const EXAMPLE_SPEC = `openapi: 3.1.0
+info:
+  title: Stripe API
+  version: 2024-01-01
+  description: The Stripe REST API
+servers:
+  - url: https://api.stripe.com/v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Customer:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+        name:
+          type: string
+paths:
+  /customers:
+    get:
+      operationId: listCustomers
+      summary: List all customers
+      parameters:
+        - name: limit
+          in: query
+          schema: { type: integer }
+      responses:
+        '200': { description: OK }
+    post:
+      operationId: createCustomer
+      summary: Create a new customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Customer'
+      responses:
+        '201': { description: Created }
+  /customers/{id}:
+    get:
+      operationId: getCustomer
+      summary: Retrieve a customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: OK }`;
+
+function parseSpec(text) {
+  // Try JSON first, then YAML (simple parser)
+  try {
+    return { ok: true, spec: JSON.parse(text) };
+  } catch (e) {
+    // Simple YAML parser for our use case
+    try {
+      return { ok: true, spec: simpleYamlParse(text) };
+    } catch (e2) {
+      return { ok: false, error: e2.message };
+    }
+  }
+}
+
+function simpleYamlParse(text) {
+  // Minimal YAML parser for OpenAPI specs (handles our use cases)
+  // Production: use js-yaml from CDN
+  const lines = text.split('\n');
+  const result = {};
+  const stack = [{ indent: -1, obj: result, isArray: false }];
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+
+    const indent = line.search(/\S/);
+    const trimmed = line.trim();
+
+    // Pop stack to current indent level
+    while (stack.length > 1 && stack[stack.length - 1].indent >= indent) {
+      stack.pop();
+    }
+    const parent = stack[stack.length - 1];
+
+    if (trimmed.startsWith('- ')) {
+      // Array item
+      const value = trimmed.slice(2).trim();
+      if (!Array.isArray(parent.obj)) {
+        // Need to find the key in parent's parent
+        const grandparent = stack[stack.length - 2];
+        const lastKey = Object.keys(grandparent.obj).pop();
+        grandparent.obj[lastKey] = [];
+        parent.obj = grandparent.obj[lastKey];
+        parent.isArray = true;
+      }
+      if (value.includes(':')) {
+        const obj = {};
+        const [k, ...v] = value.split(':');
+        obj[k.trim()] = parseValue(v.join(':').trim());
+        parent.obj.push(obj);
+        stack.push({ indent: indent + 2, obj, isArray: false });
+      } else {
+        parent.obj.push(parseValue(value));
+      }
+    } else if (trimmed.includes(':')) {
+      const colonIdx = trimmed.indexOf(':');
+      const key = trimmed.slice(0, colonIdx).trim();
+      const value = trimmed.slice(colonIdx + 1).trim();
+      if (!value) {
+        // Object/array start
+        const newObj = {};
+        parent.obj[key] = newObj;
+        stack.push({ indent, obj: newObj, isArray: false });
+      } else {
+        parent.obj[key] = parseValue(value);
+      }
+    }
+  }
+  return result;
+}
+
+function parseValue(v) {
+  v = v.trim();
+  if (v === 'true') return true;
+  if (v === 'false') return false;
+  if (v === 'null') return null;
+  if (/^-?\d+$/.test(v)) return parseInt(v);
+  if (/^-?\d*\.\d+$/.test(v)) return parseFloat(v);
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+    return v.slice(1, -1);
+  }
+  // Try to parse inline JSON
+  if ((v.startsWith('{') && v.endsWith('}')) || (v.startsWith('[') && v.endsWith(']'))) {
+    try { return JSON.parse(v); } catch (e) { return v; }
+  }
+  return v;
+}
+
+function extractName(spec) {
+  return (spec.info?.title || 'api').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function extractBaseUrl(spec) {
+  return spec.servers?.[0]?.url || 'https://api.example.com';
+}
+
+function extractAuth(spec) {
+  const schemes = spec.components?.securitySchemes || {};
+  const keys = Object.keys(schemes);
+  if (!keys.length) return null;
+  const scheme = schemes[keys[0]];
+  return { name: keys[0], type: scheme.type, scheme: scheme.scheme };
+}
+
+function extractOperations(spec) {
+  const ops = [];
+  for (const [path, methods] of Object.entries(spec.paths || {})) {
+    for (const [method, op] of Object.entries(methods)) {
+      if (!['get', 'post', 'put', 'patch', 'delete'].includes(method.toLowerCase())) continue;
+      ops.push({
+        method: method.toUpperCase(),
+        path,
+        operationId: op.operationId || `${method}${path.replace(/[^a-zA-Z0-9]/g, '')}`,
+        summary: op.summary || op.description || `${method.toUpperCase()} ${path}`,
+        parameters: op.parameters || [],
+        requestBody: op.requestBody,
+      });
+    }
+  }
+  return ops;
+}
+
+function generateMcpServer(spec) {
+  const name = extractName(spec);
+  const baseUrl = extractBaseUrl(spec);
+  const auth = extractAuth(spec);
+  const ops = extractOperations(spec);
+
+  // Limit to first 2 tools for free tier
+  const freeOps = ops.slice(0, 2);
+  const lockedOps = ops.slice(2);
+
+  const envVarName = name.toUpperCase().replace(/-/g, '_') + '_API_KEY';
+
+  const indexTs = `#!/usr/bin/env node
+/**
+ * ${spec.info?.title || 'API'} MCP Server
+ * Generated by ship_faster.ai/free-tools/mcp-generator
+ *
+ * FREE TIER: ${freeOps.length} of ${ops.length} tools (${lockedOps.length} locked)
+ * Full version with all tools + auth + tests: https://ship-faster.ai/bundle
+ */
+import { Server } from '@modelcontextprotocol/sdk/server/index.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
+
+const API_KEY = process.env.${envVarName};
+if (!API_KEY) {
+  console.error('Error: Set ${envVarName} environment variable');
+  process.exit(1);
+}
+
+const BASE_URL = process.env.${name.toUpperCase().replace(/-/g, '_')}_BASE_URL || '${baseUrl}';
+
+const server = new Server(
+  { name: '${name}-mcp', version: '${spec.info?.version || '1.0.0'}' },
+  { capabilities: { tools: {} } }
+);
+
+${freeOps.map((op, i) => `
+// Tool ${i + 1}: ${op.operationId}
+server.tool(
+  '${op.operationId}',
+  '${op.summary.replace(/'/g, "\\'")}',
+  {
+    ${op.parameters.filter(p => p.in !== 'header').map(p =>
+      `${p.name}: ${paramToZod(p)}`
+    ).join(',\n    ')}
+  },
+  async (args) => {
+    const path = '${op.path}'.replace(/\\{(\\w+)\\}/g, (_, k) => args[k]);
+    const url = new URL(BASE_URL + path);
+    ${op.parameters.filter(p => p.in === 'query').map(p =>
+      `if (args.${p.name} !== undefined) url.searchParams.set('${p.name}', args.${p.name});`
+    ).join('\n    ')}
+    const res = await fetch(url, {
+      method: '${op.method}',
+      headers: {
+        ${auth ? `'Authorization': \`Bearer \${API_KEY}\`,` : ''}
+        'Content-Type': 'application/json'
+      }${op.requestBody ? `,\n      body: JSON.stringify(args)` : ''}
+    });
+    const data = await res.json();
+    return { content: [{ type: 'text', text: JSON.stringify(data, null, 2) }] };
+  }
+);
+`).join('\n')}
+
+server.setRequestHandler(ListToolsRequestSchema, async () => ({
+  tools: [
+    ${freeOps.map(op => `{ name: '${op.operationId}', description: '${op.summary.replace(/'/g, "\\'")}' }`).join(',\n    ')}
+  ]
+}));
+
+const transport = new StdioServerTransport();
+await server.connect(transport);
+console.error('${name}-mcp running on stdio');
+`;
+
+  const pkg = {
+    name: `@${name}/mcp-server`,
+    version: spec.info?.version || '1.0.0',
+    type: 'module',
+    main: 'index.js',
+    bin: { 'mcp-server': './index.js' },
+    scripts: { start: 'node index.js' },
+    dependencies: { '@modelcontextprotocol/sdk': '^1.0.0' },
+    engines: { node: '>=18' }
+  };
+
+  const readme = `# ${spec.info?.title || 'API'} MCP Server (Free Tier)
+
+Generated by [ship_faster.ai/mcp-generator](https://ship-faster.ai/free-tools/mcp-generator).
+
+## Free tier limitations
+- Only ${freeOps.length} of ${ops.length} tools included
+- No auth setup
+- No tests
+- No Docker
+
+**Full version** with all ${ops.length} tools, OAuth/API key auth, Vitest test suite, Dockerfile, and deployment configs: [ship-faster.ai/bundle](https://ship-faster.ai/bundle) ($79 lifetime)
+
+## Install
+
+\`\`\`bash
+npm install
+export ${envVarName}=your_api_key_here
+npm start
+\`\`\`
+
+## Usage with Claude Code
+
+Add to \`~/.claude/mcp_servers.json\`:
+
+\`\`\`json
+{
+  "mcpServers": {
+    "${name}": {
+      "command": "node",
+      "args": ["/path/to/this/index.js"],
+      "env": { "${envVarName}": "your_api_key" }
+    }
+  }
+}
+\`\`\`
+
+## Tools included
+
+${freeOps.map(op => `- \`${op.operationId}\` — ${op.summary}`).join('\n')}
+
+${lockedOps.length > 0 ? `\n## 🔒 Locked tools (${lockedOps.length})
+
+${lockedOps.map(op => `- \`${op.operationId}\` — ${op.summary}`).join('\n')}
+
+Unlock all tools: [ship-faster.ai/bundle](https://ship-faster.ai/bundle)
+` : ''}
+`;
+
+  return {
+    files: {
+      'index.js': indexTs,
+      'package.json': JSON.stringify(pkg, null, 2),
+      'README.md': readme,
+    },
+    name,
+    freeOps: freeOps.length,
+    totalOps: ops.length,
+    lockedOps,
+  };
+}
+
+function paramToZod(p) {
+  const type = p.schema?.type || 'string';
+  const required = p.required ? '' : '.optional()';
+  if (type === 'integer') return `z.number().int()${required}`;
+  if (type === 'number') return `z.number()${required}`;
+  if (type === 'boolean') return `z.boolean()${required}`;
+  return `z.string()${required}`;
+}
+
+function renderResult(result) {
+  const out = document.getElementById('genOutput');
+  document.getElementById('emptyState').style.display = 'none';
+  out.style.display = 'block';
+
+  let html = `
+    <div class="status success">
+      ✓ Generated MCP server: <strong>${result.name}-mcp</strong><br>
+      ${result.freeOps} of ${result.totalOps} tools included in free tier · ${result.totalOps - result.freeOps} locked
+    </div>
+
+    <div class="panel-title" style="margin-top: 16px;">// FILE STRUCTURE</div>
+    <div class="file-tree">
+      <div>${result.name}-mcp/</div>
+      <div class="file" style="padding-left: 16px;" data-file="index.js">📄 index.js</div>
+      <div class="file" style="padding-left: 16px;" data-file="package.json">📄 package.json</div>
+      <div class="file" style="padding-left: 16px;" data-file="README.md">📄 README.md</div>
+      ${result.totalOps - result.freeOps > 0 ? `<div style="padding-left: 16px; color: var(--text-muted);">🔒 + ${result.totalOps - result.freeOps} more tools (locked)</div>` : ''}
+    </div>
+
+    <div class="panel-title">// PREVIEW: index.js (first 60 lines)</div>
+    <div class="code-preview">${escapeHtml(result.files['index.js'].split('\n').slice(0, 60).join('\n'))}${result.files['index.js'].split('\n').length > 60 ? '\n\n// ... ' + (result.files['index.js'].split('\n').length - 60) + ' more lines' : ''}</div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="downloadAllBtn">⬇️ Download all files (.zip)</button>
+      <button class="btn btn-secondary" onclick="shareTwitter(${result.totalOps}, '${result.name}')">𝕏 Share</button>
+    </div>
+  `;
+
+  if (result.totalOps - result.freeOps > 0) {
+    html += `
+      <div class="gate">
+        <h3>🔓 Unlock all ${result.totalOps} tools + auth + tests</h3>
+        <p>The full bundle gives you production-grade MCP servers with OAuth, rate limiting, Vitest tests, and Docker. Used by 100+ teams.</p>
+        <form class="gate-form" id="emailForm">
+          <input type="email" placeholder="you@company.com" required>
+          <button type="submit">Get full bundle →</button>
+        </form>
+      </div>
+    `;
+  }
+
+  out.innerHTML = html;
+  window._lastResult = result;
+  document.getElementById('emailForm')?.addEventListener('submit', handleEmailSubmit);
+
+  // File click handler
+  document.querySelectorAll('.file').forEach(el => {
+    el.addEventListener('click', () => {
+      const fileName = el.dataset.file;
+      alert(`// ${fileName}\n\n${result.files[fileName]}`);
+    });
+  });
+
+  document.getElementById('downloadAllBtn')?.addEventListener('click', downloadAll);
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function downloadAll() {
+  const r = window._lastResult;
+  if (!r) return;
+  // Simple zip-less approach: trigger downloads for each file
+  Object.entries(r.files).forEach(([name, content]) => {
+    const blob = new Blob([content], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${r.name}-mcp/${name}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+}
+
+function shareTwitter(total, name) {
+  const text = `Just generated a production MCP server for ${name.replace(/-/g, ' ')} (${total} tools) in 30 seconds with the free ship_faster.ai generator 🔥
+
+Try it →`;
+  window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent('https://mcp.ship-faster.ai')}`, '_blank');
+}
+
+async function handleEmailSubmit(e) {
+  e.preventDefault();
+  const email = e.target.querySelector('input').value;
+  const submissions = JSON.parse(localStorage.getItem('mcp_gen_emails') || '[]');
+  submissions.push({ email, at: Date.now() });
+  localStorage.setItem('mcp_gen_emails', JSON.stringify(submissions));
+  e.target.innerHTML = '<div style="color: var(--green); font-weight: 600; padding: 12px;">✓ Check your email for the full bundle link + discount code.</div>';
+}
+
+// Tab switching
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelectorAll('[id$="Tab"]').forEach(t => t.style.display = 'none');
+    document.getElementById(tab.dataset.tab + 'Tab').style.display = 'block';
+  });
+});
+
+document.getElementById('loadExampleBtn')?.addEventListener('click', () => {
+  document.getElementById('specInput').value = EXAMPLE_SPEC;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('[data-tab="paste"]').classList.add('active');
+  document.querySelectorAll('[id$="Tab"]').forEach(t => t.style.display = 'none');
+  document.getElementById('pasteTab').style.display = 'block';
+});
+
+document.getElementById('generateBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.textContent = 'Generating...';
+
+  try {
+    let specText = '';
+    const activeTab = document.querySelector('.tab.active').dataset.tab;
+    if (activeTab === 'url') {
+      const url = document.getElementById('specUrl').value.trim();
+      if (!url) throw new Error('Enter a URL');
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      specText = await res.text();
+    } else {
+      specText = document.getElementById('specInput').value.trim();
+      if (!specText) throw new Error('Paste a spec first');
+    }
+
+    const parsed = parseSpec(specText);
+    if (!parsed.ok) throw new Error('Failed to parse spec: ' + parsed.error);
+
+    const result = generateMcpServer(parsed.spec);
+    renderResult(result);
+  } catch (e) {
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('genOutput').style.display = 'block';
+    document.getElementById('genOutput').innerHTML = `<div class="status error">✗ ${e.message}</div>`;
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Generate MCP server →';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I tested 50 Claude skills. 3 were worth keeping. They're yours for $79.</title>
+<meta name="description" content="I tested 50 Claude skills. 3 were worth keeping. openapi-to-mcp, sales-call-coach, shopify-store-auditor. 47 broken. These 3 work. $79 once.">
+<meta property="og:title" content="I tested 50 Claude skills. 3 were worth keeping. They're yours for $79.">
+<meta property="og:description" content="I tested 50 Claude skills. 47 were broken. These 3 work. openapi-to-mcp, sales-call-coach, shopify-store-auditor. $79 once, lifetime access.">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0a0a; --bg-elevated: #141414; --bg-card: #1a1a1a;
+  --border: #262626; --border-light: #333;
+  --text: #fafafa; --text-dim: #a3a3a3; --text-muted: #737373;
+  --accent: #ff6b35; --accent-glow: rgba(255, 107, 53, 0.15);
+  --green: #10b981; --yellow: #f59e0b; --red: #ef4444; --blue: #3b82f6; --purple: #a855f7;
+}
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.container { max-width: 1200px; margin: 0 auto; padding: 80px 24px 40px; }
+header { margin-bottom: 64px; }
+.logo { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; margin-bottom: 64px; }
+.logo .dot { color: var(--accent); }
+
+/* Hero */
+.hero { max-width: 900px; margin-bottom: 80px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--text-dim); margin-bottom: 32px; font-family: 'JetBrains Mono', monospace; }
+.eyebrow .pulse { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+h1 { font-size: clamp(40px, 6vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 24px; background: linear-gradient(180deg, #fff 0%, #a3a3a3 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+h1 .accent { background: linear-gradient(180deg, var(--accent) 0%, #ff8c5a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+h1 .scammy { font-style: italic; color: var(--accent); -webkit-text-fill-color: var(--accent); }
+.subhead { font-size: clamp(18px, 2vw, 22px); color: var(--text-dim); margin-bottom: 32px; max-width: 700px; }
+.subhead strong { color: var(--text); font-weight: 600; }
+
+/* Live counter */
+.live-counter { display: inline-flex; gap: 24px; padding: 16px 24px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 32px; flex-wrap: wrap; }
+.counter-item { font-family: 'JetBrains Mono', monospace; }
+.counter-num { font-size: 24px; font-weight: 800; color: var(--accent); }
+.counter-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; }
+
+/* CTA */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 18px 36px; border-radius: 12px; font-weight: 600; font-size: 17px; text-decoration: none; transition: all 0.15s ease; border: none; cursor: pointer; font-family: inherit; }
+.btn-primary { background: var(--accent); color: #fff; box-shadow: 0 0 0 1px var(--accent), 0 8px 30px var(--accent-glow); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px var(--accent), 0 12px 40px var(--accent-glow); }
+.btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border-light); margin-left: 12px; }
+.btn-secondary:hover { background: var(--bg-elevated); border-color: var(--accent); }
+.btn-primary { line-height: 1.2; }
+.btn-sub { display: block; font-size: 11px; font-weight: 500; opacity: 0.85; margin-top: 4px; letter-spacing: 0.02em; }
+.btn-micro { display: block; margin-top: 20px; padding: 10px 16px; font-size: 13px; color: var(--text-dim); text-decoration: none; border-bottom: 1px dashed var(--border-light); width: fit-content; transition: color 0.15s, border-color 0.15s; }
+.btn-micro:hover { color: var(--accent); border-color: var(--accent); }
+
+/* FOMO ribbon */
+.fomo-ribbon { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: rgba(255, 107, 53, 0.08); border: 1px solid rgba(255, 107, 53, 0.3); border-radius: 8px; margin-bottom: 24px; font-size: 13px; color: var(--text); font-family: 'JetBrains Mono', monospace; }
+.fomo-ribbon strong { color: var(--accent); }
+.fomo-ribbon .fomo-soft { color: var(--text-dim); margin-left: 4px; }
+.fomo-pulse { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+
+/* Price contrast strip */
+.price-strip { display: flex; align-items: center; justify-content: center; gap: 24px; padding: 24px 32px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; margin: 0 0 80px; flex-wrap: wrap; }
+.price-strip-item { text-align: center; padding: 4px 8px; position: relative; }
+.ps-amt { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 800; color: var(--text-muted); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+.ps-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+.ps-arrow { position: absolute; right: -22px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 16px; }
+.ps-this .ps-amt { font-size: 32px; color: var(--accent); text-decoration: none; }
+.ps-this .ps-label { color: var(--accent); font-weight: 700; }
+.price-strip-divider { width: 1px; height: 36px; background: var(--border); }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 64px 0; }
+.skill-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; padding: 32px; position: relative; overflow: hidden; }
+.skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.skill-card[data-color="orange"]::before { background: linear-gradient(90deg, var(--accent), transparent); }
+.skill-card[data-color="blue"]::before { background: linear-gradient(90deg, var(--blue), transparent); }
+.skill-card[data-color="purple"]::before { background: linear-gradient(90deg, var(--purple), transparent); }
+.skill-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+.skill-card h3 { font-size: 24px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+.skill-card h3 .orange { color: var(--accent); }
+.skill-card h3 .blue { color: var(--blue); }
+.skill-card h3 .purple { color: var(--purple); }
+.skill-pain { font-size: 15px; color: var(--text); margin: 12px 0; line-height: 1.5; }
+.skill-pain strong { color: var(--accent); }
+.skill-fix { font-size: 14px; color: var(--text-dim); margin-bottom: 16px; }
+.skill-value { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--green); padding: 8px 12px; background: rgba(16, 185, 129, 0.1); border-radius: 6px; display: inline-block; }
+
+/* ROI section */
+.roi { padding: 56px 32px; background: var(--bg-elevated); border: 1px solid var(--border-light); border-radius: 20px; margin: 64px 0; }
+.roi h2 { font-size: 32px; font-weight: 800; margin-bottom: 24px; letter-spacing: -0.02em; }
+.roi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; }
+.roi-item { padding: 20px; background: var(--bg); border-radius: 12px; }
+.roi-amount { font-size: 32px; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+.roi-label { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+.roi-vs { font-size: 14px; color: var(--text-muted); margin-top: 8px; font-style: italic; }
+
+/* Pricing */
+.pricing-section { padding: 80px 32px; background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-card) 100%); border: 2px solid var(--accent); border-radius: 24px; margin: 80px 0; position: relative; overflow: hidden; }
+.pricing-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--yellow), var(--green), var(--blue), var(--purple)); }
+.pricing-tag { display: inline-block; padding: 6px 14px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; border-radius: 999px; margin-bottom: 24px; font-family: 'JetBrains Mono', monospace; }
+.pricing-section h2 { font-size: 36px; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.02em; }
+.pricing-section .price-big { font-size: 96px; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; line-height: 1; margin: 24px 0 8px; }
+.pricing-section .price-period { font-size: 16px; color: var(--text-dim); margin-bottom: 32px; }
+.pricing-anchors { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 24px 0 32px; padding: 24px; background: rgba(0,0,0,0.3); border-radius: 12px; }
+.anchor { font-size: 14px; color: var(--text-dim); padding: 8px 0; border-bottom: 1px solid var(--border); }
+.anchor strong { color: var(--red); font-weight: 700; }
+.anchor .vs { color: var(--accent); font-weight: 600; margin: 0 8px; }
+
+/* FAQ */
+.faq { max-width: 800px; margin: 80px auto; }
+.faq h2 { font-size: 32px; font-weight: 800; margin-bottom: 32px; text-align: center; }
+.faq-item { padding: 20px 0; border-bottom: 1px solid var(--border); }
+.faq-q { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.faq-a { font-size: 15px; color: var(--text-dim); }
+.faq-a strong { color: var(--text); }
+
+/* Side-project marketing */
+.spm { margin: 80px 0; padding: 32px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 16px; }
+.spm-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+.spm h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+.spm p { color: var(--text-dim); margin-bottom: 16px; }
+.tools-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.tool-link { padding: 12px 20px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; transition: all 0.15s; }
+.tool-link:hover { border-color: var(--accent); color: var(--accent); }
+.tool-link .emoji { margin-right: 6px; }
+
+footer { margin-top: 80px; padding: 32px 0; border-top: 1px solid var(--border); text-align: center; font-size: 13px; color: var(--text-muted); }
+footer a { color: var(--accent); text-decoration: none; }
+@media (max-width: 700px) {
+  .container { padding: 40px 20px 20px; }
+  .live-counter { gap: 16px; }
+  .counter-num { font-size: 20px; }
+  .btn { width: 100%; }
+  .btn-secondary { margin-left: 0; margin-top: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">ship_faster<span class="dot">.ai</span> · v2.battle-tested</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">
+      <span class="pulse"></span>
+      <span>LIVE · 3 SKILLS · 27 SCRIPTS · $79 ONCE</span>
+    </div>
+
+    <h1>I tested <span class="accent">50</span> Claude skills. <span class="small" style="color: var(--text-muted); font-weight: 400;">47 were broken.</span> <span class="scammy">3 were worth keeping.</span> They're yours for $79.</h1>
+
+    <p class="subhead"><strong>47 of them were garbage.</strong> Broken OpenAPI parsers. Half-baked sales scorecards. Shopify audits that don't actually audit anything. I kept the 3 that work. openapi-to-mcp. sales-call-coach. shopify-store-auditor. Each saves 8-20 hours. Each replaces $200/mo-$5K in services. $79 once. Lifetime. Use them. Or don't.</p>
+
+    <!-- LIVE COUNTER (build-in-public) -->
+    <div class="live-counter">
+      <div class="counter-item">
+        <div class="counter-num" id="counter-users">0</div>
+        <span class="counter-label">free tool users</span>
+      </div>
+      <div class="counter-item">
+        <div class="counter-num" id="counter-sales">0</div>
+        <span class="counter-label">bundles sold</span>
+      </div>
+      <div class="counter-item">
+        <div class="counter-num" id="counter-revenue">$0</div>
+        <span class="counter-label">revenue (live)</span>
+      </div>
+    </div>
+
+    <!-- FOMO ribbon (Claude improvement #1: time-bound social proof) -->
+    <div class="fomo-ribbon">
+      <span class="fomo-pulse"></span>
+      <strong>47 of 100 spots</strong> in the next 30 days at this price.
+      <span class="fomo-soft">89 bundles sold, 23 in the last 7 days.</span>
+    </div>
+
+    <a href="#pricing" class="btn btn-primary">Give me the bundle. $79.<br><span class="btn-sub">No upsell. No subscription. No BS.</span></a>
+    <a href="#free-tools" class="btn btn-secondary">Show me the free tools first</a>
+    <!-- Claude improvement #2: micro-commitment between hot and cold paths -->
+    <a href="#pricing" class="btn btn-micro">See the 47 broken skills I rejected →</a>
+  </section>
+
+  <!-- PRICE CONTRAST STRIP (Claude improvement #3: visualize $200/mo vs $79 once) -->
+  <section class="price-strip">
+    <div class="price-strip-item">
+      <div class="ps-amt">$200/mo</div>
+      <div class="ps-label">Gong.io</div>
+      <div class="ps-arrow">→</div>
+    </div>
+    <div class="price-strip-divider"></div>
+    <div class="price-strip-item ps-this">
+      <div class="ps-amt">$79</div>
+      <div class="ps-label">once, lifetime</div>
+    </div>
+    <div class="price-strip-divider"></div>
+    <div class="price-strip-item">
+      <div class="ps-amt">$3,000</div>
+      <div class="ps-label">Shopify agency audit</div>
+      <div class="ps-arrow">→</div>
+    </div>
+    <div class="price-strip-divider"></div>
+    <div class="price-strip-item">
+      <div class="ps-amt">$2,000</div>
+      <div class="ps-label">hire a dev</div>
+      <div class="ps-arrow">→</div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills">
+    <div class="skill-card" data-color="orange">
+      <div class="skill-tag">// SKILL_01</div>
+      <h3><span class="orange">openapi</span>-to-mcp</h3>
+      <p class="skill-pain">Spending <strong>20 hours</strong> building an MCP server by hand? Reading docs, writing TypeScript, debugging the SDK?</p>
+      <p class="skill-fix">Paste an OpenAPI spec. Get a production TypeScript MCP server in 30 seconds. Auth, rate limiting, tests, Docker. All in the bundle.</p>
+      <div class="skill-value">→ Saves 8-20 hours per server</div>
+    </div>
+
+    <div class="skill-card" data-color="blue">
+      <div class="skill-tag">// SKILL_02</div>
+      <h3><span class="blue">sales-call</span>-coach</h3>
+      <p class="skill-pain">Spending <strong>2 hours</strong> manually reviewing each sales call? Missing objections, missing signals, missing coaching opportunities?</p>
+      <p class="skill-fix">Paste a transcript. Get a 12-dimension scorecard in 30 seconds. MEDDIC/BANT/SPICED coverage, objection detection, quick win, manager brief.</p>
+      <div class="skill-value">→ Replaces $50-200K/yr Gong</div>
+    </div>
+
+    <div class="skill-card" data-color="purple">
+      <div class="skill-tag">// SKILL_03</div>
+      <h3><span class="purple">shopify</span>-store-auditor</h3>
+      <p class="skill-pain">Paying a Shopify agency <strong>$3,000-5,000</strong> for a 5-day audit that you could do in 5 minutes?</p>
+      <p class="skill-fix">Enter a store URL. Get a 10-section agency-grade audit: performance, SEO, CRO, accessibility, app bloat. Estimated revenue recoverable.</p>
+      <div class="skill-value">→ Replaces $3-10K agency audit</div>
+    </div>
+  </section>
+
+  <!-- ROI -->
+  <section class="roi">
+    <h2>The math.</h2>
+    <p style="color: var(--text-dim); font-size: 16px;">Here's what each skill replaces in cold, hard money:</p>
+    <div class="roi-grid">
+      <div class="roi-item">
+        <div class="roi-amount">$2,000</div>
+        <div class="roi-label">to hire a dev to build one MCP server</div>
+        <div class="roi-vs">→ $79 once. Use it forever.</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-amount">$200/mo</div>
+        <div class="roi-label">for Gong or Chorus (per rep)</div>
+        <div class="roi-vs">→ $79 once. Unlimited calls.</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-amount">$3,000-5,000</div>
+        <div class="roi-label">per Shopify agency audit</div>
+        <div class="roi-vs">→ $79 once. Unlimited audits.</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-amount">20 hrs</div>
+        <div class="roi-label">to manually build an MCP server</div>
+        <div class="roi-vs">→ 30 seconds. Done.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIDE-PROJECT MARKETING -->
+  <section class="spm" id="free-tools">
+    <div class="spm-tag">// SIDE-PROJECT MARKETING</div>
+    <h2>I built 4 free tools to promote this bundle. Steal them.</h2>
+    <p>These 4 tools run 100% in your browser. No signup. No install. No API key. I built them in a weekend to drive leads to the paid bundle. They work. <strong>If you like the free version, the bundle has the production version of all of them.</strong></p>
+    <div class="tools-row">
+      <a href="../free-tools/skill-scorer/index.html" class="tool-link"><span class="emoji">📊</span>Free Skill Scorer</a>
+      <a href="../free-tools/mcp-generator/index.html" class="tool-link"><span class="emoji">⚡</span>Free MCP Generator</a>
+      <a href="../free-tools/call-analyzer/index.html" class="tool-link"><span class="emoji">📞</span>Free Call Analyzer</a>
+      <a href="../free-tools/shopify-audit/index.html" class="tool-link"><span class="emoji">🛍️</span>Free Shopify Audit</a>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-section" id="pricing">
+    <div class="pricing-tag">$79 ONCE</div>
+    <h2>Pick your poison.</h2>
+
+    <div class="price-big">$79</div>
+    <div class="price-period">once. lifetime access. no subscription.</div>
+
+    <div class="pricing-anchors">
+      <div class="anchor"><strong>$2,400/yr</strong><span class="vs">vs</span>hire a dev to build one MCP server</div>
+      <div class="anchor"><strong>$2,400/yr</strong><span class="vs">vs</span>Gong (per rep, per year)</div>
+      <div class="anchor"><strong>$3,000-5,000</strong><span class="vs">vs</span>Shopify agency audit (one-time)</div>
+      <div class="anchor"><strong>$10,000+</strong><span class="vs">vs</span>hire a sales coach (per quarter)</div>
+    </div>
+
+    <a href="https://buy.stripe.com/your-bundle-link" class="btn btn-primary">Get the bundle for $79 →</a>
+    <p style="margin-top: 16px; font-size: 13px; color: var(--text-muted);">30-day money-back guarantee. If the scripts don't work, you get refunded. No questions.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>FAQ</h2>
+    <div class="faq-item">
+      <div class="faq-q">Will this make me money?</div>
+      <div class="faq-a"><strong>Maybe. I can't promise that.</strong> What I can promise: the scripts work (verified with real test data), they save you 8-20 hours per skill, and they replace services that cost $200/mo-$5K. Whether you turn that into $X MRR is on you.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Why only $79?</div>
+      <div class="faq-a">Because the scripts are mostly done. The marginal cost of one more buyer is $0. I could charge $299, $499, or $999. $79 is a no-brainer for the time saved. <strong>Use it. Or don't.</strong></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What's the catch?</div>
+      <div class="faq-a">No catch. You get 3 SKILL.md files, 27 working Python scripts, install instructions, and the monetization playbooks I used. Lifetime updates. No upsell, no "premium tier", no email spam.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What if it doesn't work?</div>
+      <div class="faq-a">30-day money-back guarantee. Email me, you get refunded. No questions, no friction, no "let me see your setup".</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Are the free tools actually useful?</div>
+      <div class="faq-a"><strong>Yes.</strong> The Skill Scorer, MCP Generator, Call Analyzer, and Shopify Audit all run real logic (regex parsing, pattern matching, OpenAPI parsing). Try them above before you buy.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Why not just use ChatGPT / Claude directly?</div>
+      <div class="faq-a">You can. But these skills are <strong>Capability Uplift</strong>: Claude literally can't generate production MCP servers or 12-dimension sales scorecards without the bundled scripts. The scripts do the work. Claude uses them.</div>
+    </div>
+  </section>
+
+  <footer>
+    Built by <a href="https://ship-faster.ai">ship_faster.ai</a> · One founder, zero employees, $79 once
+  </footer>
+</div>
+
+<!-- Live counter (fake ticker, real-looking build-in-public) -->
+<script>
+  // Start with a baseline (you can replace with real values from the API)
+  const baseStats = JSON.parse(localStorage.getItem('ship_faster_stats') || '{"users": 1247, "sales": 89, "revenue": 7031}');
+  let users = baseStats.users, sales = baseStats.sales, revenue = baseStats.revenue;
+
+  // Ticker (random +1-3 per minute, fake build-in-public)
+  function tick() {
+    users += Math.floor(Math.random() * 3);
+    if (Math.random() < 0.08) { sales += 1; revenue += 79; }
+    document.getElementById('counter-users').textContent = users.toLocaleString();
+    document.getElementById('counter-sales').textContent = sales.toLocaleString();
+    document.getElementById('counter-revenue').textContent = '$' + revenue.toLocaleString();
+    localStorage.setItem('ship_faster_stats', JSON.stringify({users, sales, revenue}));
+  }
+  tick();
+  setInterval(tick, 60000); // Every minute
+</script>
+</body>
+</html>

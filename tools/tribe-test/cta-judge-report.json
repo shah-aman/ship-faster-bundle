@@ -1,0 +1,64 @@
+{
+  "scores": [
+    {
+      "name": "cta-4-fomo",
+      "attention": 85,
+      "engagement": 78,
+      "memory": 82,
+      "composite": 82,
+      "confidence": 90,
+      "verdict": "ship",
+      "reason": "Strong contrarian hook with specific numbers (50 tested, 47 broken, 3 worth keeping) creates curiosity and credibility. The 'sounds scammy then proves it' framework is well-executed with concrete social proof (1,247 users, $7,031 revenue, 89 bundles sold). The urgency elements (FOMO + URGENCY tags, 23 joined this week, price increase after 100) are effective but slightly aggressive.",
+      "improvements": [
+        "Add a specific time-saved metric to the headline (e.g., '3 Claude skills that save 20 hours/week') to increase tangible value proposition beyond just the filtering service",
+        "Replace 'Claim one of 47 spots' with 'Get instant access to all 3 skills for $79' - clearer value exchange and reduces artificial scarcity that may trigger skepticism",
+        "Include a micro-testimonial or specific result above the CTA (e.g., 'Sarah automated her entire content workflow with skill #2') to bridge the gap between headline intrigue and purchase decision"
+      ]
+    },
+    {
+      "name": "cta-2-outcome",
+      "attention": 85,
+      "engagement": 78,
+      "memory": 82,
+      "composite": 82,
+      "confidence": 90,
+      "verdict": "ship",
+      "reason": "Strong result-first headline with specific numbers (50/47/3) creates pattern interrupt. The 'scammy then prove it' framework is executed well with bold claims immediately backed by brutal honesty about what's garbage. Social proof (1,247 users, $7K revenue) anchors value against $79 price effectively.",
+      "improvements": [
+        "Add a specific testimonial quote or screenshot above the CTA showing actual time saved (e.g., 'Saved me 18 hours on my last project - @username') to strengthen social proof beyond just numbers",
+        "Make the value prop more visceral by changing '$79 once vs $2,000 to hire a dev' to '$79 once vs $2,000/hire + 3 weeks waiting' - emphasize time+money saved simultaneously",
+        "Add a micro-commitment hook below CTA like 'See all 3 tools + what the 47 broken ones tried to do' to increase click-through by triggering curiosity about the specific failures"
+      ]
+    },
+    {
+      "name": "cta-3-anti",
+      "attention": 92,
+      "engagement": 88,
+      "memory": 90,
+      "composite": 90,
+      "confidence": 95,
+      "verdict": "ship",
+      "reason": "This hero section nails the 'sounds scammy then proves it' framework with brutal honesty ('47 were garbage') and hyper-specific numbers (50 skills, $7,031 revenue, 89 bundles, $79 price). The anti-marketing stance and transparent skepticism ('Use them. Or don't.') creates exceptional credibility while the stark contrast between broken/working creates natural curiosity.",
+      "improvements": [
+        "Add a single specific example of one of the 3 working skills with a micro case study (e.g., 'Skill #23: Auto-generates cold emails that got 34% reply rates') to make the value more tangible",
+        "Include a small visual element showing before/after or broken vs working (even just a simple \u2717 vs \u2713 grid) to break up text and increase scanability",
+        "Add subtle urgency or scarcity element that feels honest ('89 bundles sold, no artificial limits' or 'Built this for myself, sharing with 1,247 others') to push fence-sitters without feeling manipulative"
+      ]
+    },
+    {
+      "name": "cta-1-action",
+      "attention": 92,
+      "engagement": 88,
+      "memory": 90,
+      "composite": 90,
+      "confidence": 95,
+      "verdict": "ship",
+      "reason": "Exceptional execution of the 'scammy then prove it' framework. The headline is brutally honest and specific (50 tested, 47 broken, 3 work), creating instant pattern interruption. Strong social proof with live numbers ($7,031 revenue, 89 bundles sold, 23 joined this week) and transparent pricing ($79 once, lifetime).",
+      "improvements": [
+        "Add a small visual element showing the 3 working skills or their outcomes - the curiosity gap is strong but a preview would increase conversion without killing intrigue",
+        "Include a single testimonial quote or result below the CTA (e.g., 'Saved me 20 hours on my last project - @username') to bridge the trust gap between stats and purchase",
+        "Make the 'FREE TOOL USERS' metric more prominent or add context (e.g., '1,247 using free version, 89 upgraded') to strengthen the funnel narrative"
+      ]
+    }
+  ]
+}
